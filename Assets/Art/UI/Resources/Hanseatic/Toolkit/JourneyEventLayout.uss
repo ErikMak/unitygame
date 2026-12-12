@@ -48,3 +48,8 @@
 .border-block { position:absolute; left:247px; width:1438px; height:305px; border-top-width:1px; border-bottom-width:1px; border-color:#d9d9d9; }
 #intro-border-block { top:688px; }
 #choice-border-block { top:125px; }
+
+#accept { overflow:visible; }
+#accept-glow { position:absolute; left:-36px; top:-36px; width:150px; height:150px; opacity:0; -unity-background-scale-mode:stretch-to-fill; }
+#accept:hover #accept-glow { opacity:0.8; }
+#accept:disabled #accept-glow { opacity:0; }

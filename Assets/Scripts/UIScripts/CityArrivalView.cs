@@ -17,13 +17,10 @@ internal sealed class CityArrivalView : IDisposable
         foreach(string name in new[]{"visit","dismiss"})
         {
             var button=document.Root.Q<Button>(name);
-            foreach(bool right in new[]{false,true})
-            {
-                var finial=new VisualElement {pickingMode=PickingMode.Ignore};
-                finial.AddToClassList(right?"arrival-finial-right":"arrival-finial-left");
-                finial.style.backgroundImage=new StyleBackground(Resources.Load<Texture2D>(right?"Hanseatic/Events/66-89":"Hanseatic/Events/66-90"));
-                button.Add(finial);
-            }
+            button.AddToClassList("outlined-action");
+            button.Add(new VisualElement { name=name+"-left", pickingMode=PickingMode.Ignore });
+            button.Add(new VisualElement { name=name+"-right", pickingMode=PickingMode.Ignore });
+            HanseaticDocument.DecorateAction(button);
         }
         Close();
     }

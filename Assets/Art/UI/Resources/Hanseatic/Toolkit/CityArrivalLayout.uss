@@ -2,11 +2,8 @@
 #result-panel { position:absolute; left:459px; top:247px; width:1014px; height:546px; }
 #result-line { position:absolute; left:513px; top:299px; width:905px; height:2px; background-color:#78787f; }
 #result-text { position:absolute; left:542px; top:336px; width:848px; height:257px; font-size:36px; color:white; }
-#visit, #dismiss { position:absolute; width:363.675px; height:94.303px; font-size:36px; color:white; overflow:visible; }
+#visit, #dismiss { position:absolute; width:363.675px; height:94.303px; font-size:36px; overflow:visible; }
 #visit { left:595.663px; top:642px; }
 #dismiss { left:984.663px; top:643px; }
-.arrival-finial-left, .arrival-finial-right { position:absolute; width:13.325px; height:31.705px; top:32.518px; -unity-background-scale-mode:stretch-to-fill; }
-.arrival-finial-left { left:-6.663px; }
-.arrival-finial-right { right:-6.663px; }
 
-#visit, #dismiss { border-width:4px; border-color:#de6140; border-radius:36px; background-color:#141318; padding:0; }
+#visit, #dismiss { padding:0; white-space:nowrap; }

@@ -8,3 +8,6 @@ Button:disabled, Button:disabled:hover { color:#78787f; opacity:1; }
 .outlined-action > VisualElement { position:absolute; width:20px; height:32px; top:50%; margin-top:-16px; }
 .outlined-action > .finial-left { left:-13px; }
 .outlined-action > .finial-right { right:-13px; }
+
+Button:hover { cursor: url("../PointerCursor.png") 8 3; }
+Button:disabled { cursor: initial; }

@@ -27,3 +27,6 @@
 #close-icon { width:80px; height:80px; }
 #previous-icon, #next-icon { width:89px; height:89px; }
 #previous-icon { scale:-1 1; }
+
+#CloseEncyclopediaButton:hover, #NextSlideButton:hover, #PreviousSlideButton:hover { background-color:#201f24; }
+#CloseEncyclopediaButton:disabled, #NextSlideButton:disabled, #PreviousSlideButton:disabled { background-color:#141318; }

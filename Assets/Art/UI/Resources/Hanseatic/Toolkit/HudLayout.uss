@@ -32,3 +32,6 @@
 
 #time-value { color:#d9d9d9; background-color:#2d3241; font-size:32px; }
 #time-icon-tile { background-color:#2d3241; }
+
+/* Five percent white overlay on the original dark tile. */
+#inventory:hover, #EncyclopediaButton:hover, #relations:hover, #menu:hover, #leave:hover { background-color:rgba(32,31,36,.99); }

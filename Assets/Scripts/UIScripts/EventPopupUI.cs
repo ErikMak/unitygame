@@ -51,6 +51,9 @@ public sealed class EventPopupUI : MonoBehaviour
         document = new HanseaticDocument(transform, "JourneyEvent", popupSortingOrder);
         Art(Root.Q("event-image"), "Events/EventImage");
         Art(Root.Q("accept-icon"), "Events/AcceptIcon");
+        var acceptGlow = new VisualElement { name = "accept-glow", pickingMode = PickingMode.Ignore };
+        acceptGlow.style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Hanseatic/Events/AcceptGlow"));
+        Root.Q<Button>("accept").Insert(0, acceptGlow);
         Art(Root.Q("intro-back"), "Events/IntroductionBackground");
         Art(Root.Q("intro-left"), "Events/LeftWing");
         Art(Root.Q("choice-left"), "Events/LeftWing");

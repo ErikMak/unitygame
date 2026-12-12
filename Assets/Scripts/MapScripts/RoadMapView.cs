@@ -15,7 +15,10 @@ public sealed class RoadMapView : MonoBehaviour
     private readonly List<(Button button, Vector2 direction)> arrows = new();
     private readonly List<(Label label, int node)> labels = new();
     private Texture2D discovery;
-    private Color32[] discoveryPixels;
+    private byte[] discoveryPixels;
+    private RenderTexture softDiscovery, blurBuffer;
+    private Material blurMaterial;
+    private bool visibilityDirty = true;
     private readonly List<Object> owned = new();
     private Mesh trailMesh;
     private Button enterCity;
@@ -32,13 +35,19 @@ public sealed class RoadMapView : MonoBehaviour
         mapCamera.orthographic = true; mapCamera.orthographicSize = .68f;
         mapCamera.nearClipPlane = .01f; mapCamera.farClipPlane = 50;
         mapCamera.clearFlags = CameraClearFlags.SolidColor; mapCamera.backgroundColor = new Color(.05f,.05f,.06f);
-        discovery = new Texture2D(FogWidth,FogHeight,TextureFormat.RGBA32,false);
+        discovery = new Texture2D(FogWidth,FogHeight,TextureFormat.R8,false, true);
         discovery.wrapMode = TextureWrapMode.Clamp; discovery.filterMode = FilterMode.Bilinear; owned.Add(discovery);
-        discoveryPixels = new Color32[FogWidth * FogHeight];
-        foreach (int i in game.RevealedMapCells) if (i>=0 && i<discoveryPixels.Length) discoveryPixels[i]=new Color32(255,255,255,255);
+        discoveryPixels = new byte[FogWidth * FogHeight];
+        softDiscovery=CreateMask("Visibility R8"); blurBuffer=CreateMask("Visibility Blur R8");
+        blurMaterial=new Material(Shader.Find("Hidden/Hanseatic/VisibilityBlur")); owned.Add(blurMaterial);
+        foreach (int i in game.RevealedMapCells) if (i>=0 && i<discoveryPixels.Length) discoveryPixels[i]=255;
         UploadFog();
-        var material = new Material(Shader.Find("Hanseatic/DiscoveredMap")); owned.Add(material);
-        material.mainTexture = Resources.Load<Texture2D>("Hanseatic/Map/map"); material.SetTexture("_Discovery",discovery);
+        var material = new Material(Resources.Load<Shader>("Hanseatic/Map/MapAtmosphere")); owned.Add(material);
+        material.SetTexture("_HanseArt",Resources.Load<Texture2D>("Hanseatic/Map/map"));
+        material.SetTexture("_HanseVisibility",softDiscovery);
+        material.SetTexture("_HanseClouds",Resources.Load<Texture2D>("Hanseatic/Map/CloudNoise"));
+        material.SetTexture("_HansePaper",Resources.Load<Texture2D>("Hanseatic/Map/PaperGrain"));
+        
         var mapMesh = new Mesh(); owned.Add(mapMesh);
         mapMesh.vertices = new[] {new Vector3(-4.096f,-3.25f,0),new Vector3(-4.096f,3.25f,0),new Vector3(4.096f,3.25f,0),new Vector3(4.096f,-3.25f,0)};
         mapMesh.uv = new[] {Vector2.zero, Vector2.up, Vector2.one, Vector2.right};
@@ -47,11 +56,11 @@ public sealed class RoadMapView : MonoBehaviour
         // The entire traversable network is a real mesh; its visibility is discovery-driven.
         var roads = new List<List<Vector2>>();
         foreach (var edge in graph.edges) { var points=new List<Vector2>(); foreach(var p in edge.points) points.Add(p.Position); roads.Add(points); }
-        var roadMaterial=new Material(material); roadMaterial.mainTexture=Texture2D.whiteTexture; roadMaterial.SetColor("_Tint",new Color(.25f,.12f,.06f)); roadMaterial.SetFloat("_HideUnknown",1); owned.Add(roadMaterial);
+        var roadMaterial=new Material(Shader.Find("Hanseatic/DiscoveredMap")); roadMaterial.SetTexture("_Discovery",softDiscovery); roadMaterial.mainTexture=Texture2D.whiteTexture; roadMaterial.SetColor("_Tint",new Color(.25f,.12f,.06f)); roadMaterial.SetFloat("_HideUnknown",1); owned.Add(roadMaterial);
         DrawMesh("Road network mesh",Ribbon(roads,.006f),roadMaterial,-.01f);
         // Navigation uses the complete mesh, presentation shows only the traversed trail.
         transform.Find("Road network mesh").GetComponent<MeshRenderer>().enabled=false;
-        var trailMaterial=new Material(material); trailMaterial.mainTexture=Texture2D.whiteTexture; trailMaterial.SetColor("_Tint",new Color(1,.62f,.18f)); trailMaterial.SetFloat("_HideUnknown",1); owned.Add(trailMaterial);
+        var trailMaterial=new Material(Shader.Find("Hanseatic/DiscoveredMap")); trailMaterial.SetTexture("_Discovery",softDiscovery); trailMaterial.mainTexture=Texture2D.whiteTexture; trailMaterial.SetColor("_Tint",new Color(1,.62f,.18f)); trailMaterial.SetFloat("_HideUnknown",1); owned.Add(trailMaterial);
         trailMesh=Ribbon(new List<List<Vector2>>{game.MapTrail},.009f);
         DrawMesh("Travelled route",trailMesh,trailMaterial,-.02f);
         var tokenObject=new GameObject("Party token"); tokenObject.transform.SetParent(transform,false); token=tokenObject.transform;
@@ -98,6 +107,11 @@ public sealed class RoadMapView : MonoBehaviour
             for(int j=forward?1:edge.points.Length-2;j>=0 && j<edge.points.Length;j+=forward?1:-1)
             { direction=edge.points[j].Position-origin; if(direction.magnitude>.04f) break; }
             var button=new Button(()=>journey.Choose(id)){text="",name="ArrowDirection"}; button.AddToClassList("map-arrow"); button.style.backgroundImage=new StyleBackground(Resources.Load<Texture2D>("Hanseatic/Map/125-26"));
+            button.style.backgroundImage=StyleKeyword.None;
+            var glow=new VisualElement {pickingMode=PickingMode.Ignore}; glow.AddToClassList("arrow-glow");
+            glow.style.backgroundImage=new StyleBackground(Resources.Load<Texture2D>("Hanseatic/Map/ArrowGlow")); button.Add(glow);
+            var arrowArt=new VisualElement {pickingMode=PickingMode.Ignore}; arrowArt.AddToClassList("arrow-art");
+            arrowArt.style.backgroundImage=new StyleBackground(Resources.Load<Texture2D>("Hanseatic/Map/125-26")); button.Add(arrowArt);
             button.style.rotate=new Rotate(new Angle(180-Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg));
             overlay.Add(button); arrows.Add((button,direction.normalized));
         }
@@ -126,11 +140,26 @@ public sealed class RoadMapView : MonoBehaviour
         const int radius=12;
         for(int y=Mathf.Max(0,cy-radius);y<=Mathf.Min(FogHeight-1,cy+radius);y++)
         for(int x=Mathf.Max(0,cx-radius);x<=Mathf.Min(FogWidth-1,cx+radius);x++)
-        {if((x-cx)*(x-cx)+(y-cy)*(y-cy)>radius*radius) continue; int i=y*FogWidth+x; game.RevealedMapCells.Add(i); discoveryPixels[i]=new Color32(255,255,255,255);}
+        {if((x-cx)*(x-cx)+(y-cy)*(y-cy)>radius*radius) continue; int i=y*FogWidth+x; if(game.RevealedMapCells.Add(i)) { discoveryPixels[i]=255; visibilityDirty=true; }}
         if(game.MapTrail.Count==0 || Vector2.Distance(lastTrail,to)>.008f)
         {game.MapTrail.Add(to);lastTrail=to; var updated=Ribbon(new List<List<Vector2>>{game.MapTrail},.009f); trailMesh.Clear(); trailMesh.vertices=updated.vertices;trailMesh.uv=updated.uv;trailMesh.triangles=updated.triangles;trailMesh.RecalculateBounds();Destroy(updated);}
     }
-    private void UploadFog(){discovery.SetPixels32(discoveryPixels);discovery.Apply(false);}
+    private RenderTexture CreateMask(string name)
+    {
+        var mask=new RenderTexture(FogWidth,FogHeight,0,RenderTextureFormat.R8,RenderTextureReadWrite.Linear)
+        {name=name,filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
+        mask.Create(); owned.Add(mask); return mask;
+    }
+    private void UploadFog()
+    {
+        if(!visibilityDirty) return;
+        discovery.LoadRawTextureData(discoveryPixels); discovery.Apply(false);
+        blurMaterial.SetVector("_Direction",new Vector4(1,0,0,0));
+        Graphics.Blit(discovery,blurBuffer,blurMaterial);
+        blurMaterial.SetVector("_Direction",new Vector4(0,1,0,0));
+        Graphics.Blit(blurBuffer,softDiscovery,blurMaterial);
+        visibilityDirty=false;
+    }
     private void DrawMesh(string name,Mesh mesh,Material material,float z)
     {
         var go=new GameObject(name,typeof(MeshFilter),typeof(MeshRenderer));go.transform.SetParent(transform,false);go.transform.localPosition=new Vector3(0,0,z);
@@ -147,5 +176,5 @@ public sealed class RoadMapView : MonoBehaviour
         }
         var mesh=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);mesh.RecalculateBounds();return mesh;
     }
-    private void OnDestroy(){arrival?.Dispose();document?.Dispose();foreach(var item in owned) if(item!=null) Destroy(item);}
+    private void OnDestroy(){arrival?.Dispose();document?.Dispose();foreach(var item in owned) if(item!=null) { if(item is RenderTexture rt) rt.Release(); Destroy(item); }}
 }

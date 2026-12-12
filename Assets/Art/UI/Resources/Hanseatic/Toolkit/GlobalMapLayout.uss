@@ -7,3 +7,8 @@
 
 .map-arrow, .map-arrow:hover { background-color: transparent; border-width: 0; -unity-background-scale-mode: scale-to-fit; }
 .map-city { width:319px; height:44px; font-size:24px; }
+
+.arrow-glow { position:absolute; left:-20px; top:-20px; width:98px; height:84px; opacity:0; -unity-background-scale-mode:stretch-to-fill; }
+.map-arrow:hover .arrow-glow { opacity:0.8; }
+.map-arrow:disabled .arrow-glow { opacity:0; }
+.arrow-art { position:absolute; left:0; top:0; width:58px; height:44px; -unity-background-scale-mode:scale-to-fit; }
