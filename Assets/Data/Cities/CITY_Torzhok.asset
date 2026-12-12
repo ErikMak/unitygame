@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: CITY_Torzhok
   m_EditorClassIdentifier: Assembly-CSharp::CityDefinition
   location: 4
-  displayName: "\u0422\u043E\u0440\u0436\u043E\u043A"
   firstVisitEvent: {fileID: 0}
   returnVisitEvent: {fileID: 0}
   churchEvent: {fileID: 0}

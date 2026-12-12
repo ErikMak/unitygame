@@ -2,43 +2,18 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public sealed class InventorySlotData
+public struct InventorySlotData
 {
     [SerializeField] private GoodItem item;
     [SerializeField, Min(0)] private int quantity;
 
-    public GoodItem Item { get => item; set => item = value; }
-    public int Quantity { get => quantity; set => quantity = Mathf.Max(0, value); }
+    public GoodItem Item => item;
+    public int Quantity => quantity;
     public bool IsEmpty => item == null || quantity <= 0;
 
-    public void Set(GoodItem newItem, int newQuantity)
+    internal InventorySlotData(GoodItem item, int quantity)
     {
-        item = newItem;
-        quantity = Mathf.Max(0, newQuantity);
-        Normalize();
-    }
-
-    public void Clear()
-    {
-        item = null;
-        quantity = 0;
-    }
-
-    public void Normalize()
-    {
-        if (item == null || quantity <= 0)
-        {
-            Clear();
-            return;
-        }
-
-        quantity = Mathf.Min(quantity, item.MaxStack);
-    }
-
-    public InventorySlotData Clone()
-    {
-        InventorySlotData clone = new();
-        clone.Set(item, quantity);
-        return clone;
+        this.item = item != null && quantity > 0 ? item : null;
+        this.quantity = this.item != null ? Mathf.Min(quantity, item.MaxStack) : 0;
     }
 }

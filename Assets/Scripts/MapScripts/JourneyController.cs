@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public sealed class JourneyController : MonoBehaviour
 {
     [SerializeField, Min(.01f)] private float speed = .12f;
     [SerializeField, Min(.1f)] private float encounterDistance = .7f;
+    [SerializeField] private EventDefinition[] encounters = Array.Empty<EventDefinition>();
     private RoadGraph graph;
     private RoadMapView view;
     private EventController events;
@@ -13,50 +15,44 @@ public sealed class JourneyController : MonoBehaviour
     private RoadEdge active;
     private int pointIndex;
     private bool reverse;
-    private float distanceSinceEvent, dayDistance;
     private Vector2 position;
     private readonly List<int> choices = new();
-    private readonly List<EventDefinition> encounters = new();
     public JourneyControllerState State { get; private set; }
     public bool IsPaused { get; set; }
     public bool IsUiBlocked { get; set; }
-    public string LocationName => graph == null ? "" : graph.nodes[game.MapNode].city;
+    public string LocationName => graph == null ? "" : graph.nodes[game.MapNode].CityName;
     public Vector2 Position => position;
     public int ChoiceCount => choices.Count;
-    public bool CanEnterCity => State == JourneyControllerState.StoppedAtLocation && TryCity(LocationName, out _);
+    public bool CanEnterCity => State == JourneyControllerState.StoppedAtLocation;
+
     public void EnterCity()
     {
-        if (!CanEnterCity || IsPaused || !TryCity(LocationName, out LocationId location)) return;
-        game.SetCurrentLocation(location);
-        UnityEngine.SceneManagement.SceneManager.LoadScene("CityScene");
-    }
-    private static bool TryCity(string name, out LocationId location)
-    {
-        location = name switch { "Орешек" => LocationId.Oreshek, "Ладога" => LocationId.Ladoga,
-            "Новгород" => LocationId.Novgorod, "Торжок" => LocationId.Torzhok, _ => LocationId.NevaMouth };
-        return location != LocationId.NevaMouth;
+        if (!CanEnterCity || IsPaused || IsUiBlocked || !string.IsNullOrEmpty(game.CurrentCityName)) return;
+
+        MapCity city = graph.nodes[game.MapNode].City;
+        game.EnterMapCity(city.HubName, city.Location);
+        SceneManager.LoadScene("CityScene");
     }
     private void Start()
     {
         game = GameState.Instance;
         if (game == null) { State = JourneyControllerState.Error; Debug.LogError("Global map requires GameState."); return; }
         if (!game.IsNewGameInitialized) game.StartNewGame();
-        graph = JsonUtility.FromJson<RoadGraph>(Resources.Load<TextAsset>("Hanseatic/Map/RoadGraph").text);
+        graph = RoadGraph.Load();
         if (game.MapNode < 0 || game.MapNode >= graph.nodes.Length)
-            game.MapNode = Array.FindIndex(graph.nodes, n => n.city == "Орешек");
+            game.MapNode = graph.StartNode;
         events = FindAnyObjectByType<EventController>();
-        if (game.Route != null)
-            foreach (JourneyStep step in game.Route.Steps)
-                if (step.Event != null && !encounters.Contains(step.Event)) encounters.Add(step.Event);
+        bool returningFromCity = !string.IsNullOrEmpty(game.CurrentCityName);
+        game.ClearCityEntry();
         view = gameObject.AddComponent<RoadMapView>();
         position = graph.nodes[game.MapNode].Position;
         view.Initialize(graph, this, game);
-        StopAtNode();
+        StopAtNode(showArrival: !returningFromCity);
     }
     public void ContinueAfterEvent() { if (State == JourneyControllerState.StoppedAtEvent) State = JourneyControllerState.Moving; }
     public void Choose(int edgeIndex)
     {
-        if (IsPaused || IsUiBlocked || State == JourneyControllerState.Moving || State == JourneyControllerState.StoppedAtEvent || !choices.Contains(edgeIndex)) return;
+        if (IsPaused || IsUiBlocked || (State != JourneyControllerState.Waiting && State != JourneyControllerState.StoppedAtLocation) || !choices.Contains(edgeIndex)) return;
         active = graph.edges[edgeIndex]; reverse = active.b == game.MapNode;
         pointIndex = reverse ? active.points.Length - 2 : 1;
         choices.Clear(); State = JourneyControllerState.Moving;
@@ -72,11 +68,10 @@ public sealed class JourneyController : MonoBehaviour
         {
             Vector2 target = active.points[pointIndex].Position;
             float distance = Vector2.Distance(position, target), moved = Mathf.Min(budget, distance);
-            Vector2 previous = position;
             position = Vector2.MoveTowards(position, target, moved);
-            view.Reveal(previous, position); budget -= moved;
-            distanceSinceEvent += moved; dayDistance += moved;
-            if (dayDistance >= .5f) { dayDistance -= .5f; game.AddDays(1); }
+            view.Reveal(position);
+            budget -= moved;
+            game.RecordTravelDistance(moved);
             if (distance <= moved + .000001f)
             {
                 pointIndex += reverse ? -1 : 1;
@@ -85,49 +80,45 @@ public sealed class JourneyController : MonoBehaviour
                     game.MapNode = reverse ? active.a : active.b; StopAtNode();
                 }
             }
-            if (State == JourneyControllerState.Moving && distanceSinceEvent >= encounterDistance)
-            { distanceSinceEvent = 0; TryEncounter(); }
+            if (State == JourneyControllerState.Moving && game.TryConsumeEncounterDistance(encounterDistance))
+                TryEncounter();
         }
     }
     private void TryEncounter()
     {
         if (events == null) return;
-        var available = encounters.FindAll(e => !e.IsOneShot || !game.HasCompletedEvent(e.EventId));
-        if (available.Count == 0) return;
+        var available = Array.FindAll(encounters, e => e != null && (!e.IsOneShot || !game.HasCompletedEvent(e.EventId)));
+        if (available.Length == 0) return;
         State = JourneyControllerState.StoppedAtEvent;
-        events.OpenStandaloneEvent(available[UnityEngine.Random.Range(0, available.Count)], ContinueAfterEvent, startWithDialogue: false);
+        events.OpenStandaloneEvent(available[UnityEngine.Random.Range(0, available.Length)], ContinueAfterEvent, startWithDialogue: false);
         if (!events.IsEventOpen) State = JourneyControllerState.Moving;
     }
-    private void StopAtNode()
+    private void StopAtNode(bool showArrival = true)
     {
-        RoadNode node = graph.nodes[game.MapNode]; position = node.Position;
-        if (TryCity(node.city, out LocationId location) && (active != null || !game.VisitedMapCities.Contains(game.MapNode)))
-            game.RegisterMapCityVisit(location);
-        if (!string.IsNullOrEmpty(node.city)) game.VisitedMapCities.Add(game.MapNode);
+        RoadNode node = graph.nodes[game.MapNode];
+        position = node.Position;
+        view.CommitTrailPosition(position);
+        if (node.isBalticExit)
+        {
+            State = JourneyControllerState.Finished;
+            game.CompleteJourney();
+            SceneManager.LoadScene("EndScene");
+            return;
+        }
+
+        bool isCity = node.City != null;
+        if (isCity) game.VisitedMapCities.Add(game.MapNode);
         choices.Clear();
         for (int i = 0; i < graph.edges.Length; i++)
             if (graph.edges[i].a == game.MapNode || graph.edges[i].b == game.MapNode) choices.Add(i);
-        State = string.IsNullOrEmpty(node.city) ? JourneyControllerState.Waiting : JourneyControllerState.StoppedAtLocation;
-        if (string.IsNullOrEmpty(node.city) && choices.Count == 2 && active != null)
+        State = isCity ? JourneyControllerState.StoppedAtLocation : JourneyControllerState.Waiting;
+        if (!isCity && choices.Count == 2 && active != null)
         {
             int next = choices.Find(i => graph.edges[i] != active);
             Choose(next);
             return;
         }
-        view.SetChoices(choices, game.MapNode);
+        view.SetChoices(choices, game.MapNode, showArrival);
     }
 }
 public enum JourneyControllerState { Initializing, Waiting, Moving, StoppedAtLocation, StoppedAtEvent, Finished, Error }
-[Serializable] public sealed class RoadGraph { public RoadNode[] nodes; public RoadEdge[] edges; }
-[Serializable] public sealed class RoadNode
-{
-    public float x, y;
-    public string city;
-    public Vector2 Position => new((x - .5f) * 8.192f, (y - .5f) * 6.5f);
-}
-[Serializable] public sealed class RoadEdge { public int a, b; public RoadPoint[] points; }
-[Serializable] public sealed class RoadPoint
-{
-    public float x, y;
-    public Vector2 Position => new((x - .5f) * 8.192f, (y - .5f) * 6.5f);
-}

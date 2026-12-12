@@ -22,6 +22,8 @@ public sealed class InventoryPanelUI : MonoBehaviour
     public bool IsDragging { get; private set; }
     public bool IsDragBlocked => eventController != null && eventController.IsEventOpen;
 
+    private void OnDisable() => Hide();
+
     private void OnDestroy()
     {
         if (gameState != null) gameState.OnInventoryChanged -= Refresh;
@@ -35,12 +37,9 @@ public sealed class InventoryPanelUI : MonoBehaviour
 
         if (document == null) return;
         IsOpen = visible;
+        if (!visible) CancelDrag();
         Show(document.Root, visible);
-        if (!visible)
-        {
-            CancelDrag();
-            return;
-        }
+        if (!visible) return;
 
         Refresh();
         Button close = document.Root.Q<Button>("close");
@@ -52,11 +51,16 @@ public sealed class InventoryPanelUI : MonoBehaviour
     public void MoveOrMerge(int source, int target)
     {
         if (gameState == null || IsDragBlocked) return;
-        gameState.MoveOrMergeSlot(source, target);
+
+        int previousSelection = selected;
         selected = target;
-        Refresh();
-        if (IsOpen && target >= 0 && target < slots.Count)
-            slots[target].Focus();
+        if (!gameState.MoveOrMergeSlot(source, target))
+        {
+            selected = previousSelection;
+            return;
+        }
+
+        if (IsOpen) slots[target].Focus();
     }
 
     private void Build()
@@ -82,6 +86,10 @@ public sealed class InventoryPanelUI : MonoBehaviour
             Hide();
             evt.StopPropagation();
         });
+        root.RegisterCallback<DetachFromPanelEvent>(evt =>
+        {
+            if (evt.target == root) CancelDrag();
+        });
         if (gameState != null) gameState.OnInventoryChanged += Refresh;
     }
 
@@ -96,7 +104,7 @@ public sealed class InventoryPanelUI : MonoBehaviour
             selected = -1;
             for (int i = 0; i < count; i++)
             {
-                if (gameState.Inventory.GetSlot(i)?.IsEmpty != false) continue;
+                if (gameState.GetInventorySlot(i).IsEmpty) continue;
                 selected = i;
                 break;
             }
@@ -113,15 +121,15 @@ public sealed class InventoryPanelUI : MonoBehaviour
             slot.style.height = Length.Percent(100f / rows);
             slot.EnableInClassList("selected", i == selected);
 
-            InventorySlotData item = gameState.Inventory.GetSlot(i);
-            bool filled = item?.IsEmpty == false;
+            InventorySlotData item = gameState.GetInventorySlot(i);
+            bool filled = !item.IsEmpty;
             slot.Q("icon").style.backgroundImage = filled ? new StyleBackground(item.Item.Icon) : new StyleBackground(StyleKeyword.None);
             slot.Q<Label>("quantity").text = filled ? $"×{item.Quantity}" : "";
             slot.tooltip = filled ? item.Item.DisplayName : "Пустая ячейка";
         }
 
-        InventorySlotData selectedItem = selected >= 0 ? gameState.Inventory.GetSlot(selected) : null;
-        bool hasItem = selectedItem?.IsEmpty == false;
+        InventorySlotData selectedItem = gameState.GetInventorySlot(selected);
+        bool hasItem = !selectedItem.IsEmpty;
         document.Root.Q<Label>("title").text = hasItem ? selectedItem.Item.DisplayName : "Груз";
         document.Root.Q<Label>("description").text = hasItem
             ? $"{selectedItem.Item.Description}\n\nКоличество: {selectedItem.Quantity}".TrimStart()
@@ -145,7 +153,7 @@ public sealed class InventoryPanelUI : MonoBehaviour
         slot.Add(quantity);
         slot.RegisterCallback<PointerDownEvent>(evt =>
         {
-            if (evt.button != 0 || pressed >= 0 || IsDragBlocked || gameState.Inventory.GetSlot(index)?.IsEmpty != false) return;
+            if (evt.button != 0 || pressed >= 0 || IsDragBlocked || gameState == null || gameState.GetInventorySlot(index).IsEmpty) return;
             pressed = index;
             pointerId = evt.pointerId;
             origin = evt.position;
@@ -157,9 +165,15 @@ public sealed class InventoryPanelUI : MonoBehaviour
             if (!IsDragging && (position - origin).sqrMagnitude < 100f) return;
             if (!IsDragging)
             {
+                InventorySlotData source = gameState.GetInventorySlot(index);
+                if (IsDragBlocked || source.IsEmpty)
+                {
+                    CancelDrag();
+                    return;
+                }
                 IsDragging = true;
                 slot.CapturePointer(pointerId);
-                ghost.style.backgroundImage = new StyleBackground(gameState.Inventory.GetSlot(index).Item.Icon);
+                ghost.style.backgroundImage = new StyleBackground(source.Item.Icon);
                 Show(ghost, true);
             }
             Vector2 local = ghost.parent.WorldToLocal(position);
@@ -183,9 +197,13 @@ public sealed class InventoryPanelUI : MonoBehaviour
                 }
             }
         }, TrickleDown.TrickleDown);
-        slot.RegisterCallback<PointerCaptureOutEvent>(_ =>
+        slot.RegisterCallback<PointerCancelEvent>(evt =>
         {
-            if (pressed == index) CancelDrag();
+            if (pressed == index && evt.pointerId == pointerId) CancelDrag();
+        });
+        slot.RegisterCallback<PointerCaptureOutEvent>(evt =>
+        {
+            if (pressed == index && evt.pointerId == pointerId) CancelDrag();
         });
         slots.Add(slot);
         grid.Add(slot);
@@ -198,7 +216,7 @@ public sealed class InventoryPanelUI : MonoBehaviour
         pressed = pointerId = -1;
         IsDragging = false;
         if (ghost != null) Show(ghost, false);
-        if (old >= 0 && slots[old].HasPointerCapture(pointer))
+        if (old >= 0 && old < slots.Count && pointer >= 0 && slots[old].HasPointerCapture(pointer))
             slots[old].ReleasePointer(pointer);
     }
 }

@@ -17,7 +17,7 @@ public static class GlobalMapSetup
         foreach(var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include,FindObjectsSortMode.None))
             if(t!=null && (t.name=="JourneyWaypoints" || t.name.StartsWith("Path_") || t.name.StartsWith("WP_"))) Object.DestroyImmediate(t.gameObject);
         var importer=(TextureImporter)AssetImporter.GetAtPath("Assets/Art/UI/Resources/Hanseatic/Map/map.png");
-        importer.maxTextureSize=8192; importer.npotScale=TextureImporterNPOTScale.None; importer.SaveAndReimport();
+        importer.maxTextureSize=8192; importer.SaveAndReimport();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         Debug.Log("GLOBAL_MAP_INSTALLED");
     }
@@ -32,7 +32,7 @@ public static class GlobalMapSetup
     public static void Choose()
     {
         var j=Object.FindAnyObjectByType<JourneyController>();
-        var graph=JsonUtility.FromJson<RoadGraph>(Resources.Load<TextAsset>("Hanseatic/Map/RoadGraph").text);
+        var graph=RoadGraph.Load();
         int n=GameState.Instance.MapNode;
         int i=System.Array.FindIndex(graph.edges,e=>e.a==n || e.b==n); j.Choose(i);
         Debug.Log("GLOBAL_MAP_DIRECTION_SELECTED");

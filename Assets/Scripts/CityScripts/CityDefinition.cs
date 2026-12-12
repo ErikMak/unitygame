@@ -4,7 +4,6 @@ using UnityEngine;
 public sealed class CityDefinition : ScriptableObject
 {
     [SerializeField] private LocationId location;
-    [SerializeField] private string displayName;
     [SerializeField] private EventDefinition firstVisitEvent;
     [SerializeField] private EventDefinition returnVisitEvent;
     [SerializeField] private EventDefinition churchEvent;
@@ -13,7 +12,6 @@ public sealed class CityDefinition : ScriptableObject
 
     public GameObject WorldModel => worldModel;
     public LocationId Location => location;
-    public string DisplayName => displayName;
     public EventDefinition FirstVisitEvent => firstVisitEvent;
     public EventDefinition ReturnVisitEvent => returnVisitEvent;
     public EventDefinition ChurchEvent => churchEvent;

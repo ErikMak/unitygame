@@ -4,29 +4,16 @@ using System;
 public sealed class EventController : MonoBehaviour
 {
     [SerializeField] private GameState gameState;
-    [SerializeField] private JourneyController journeyController;
     [SerializeField] private EventPopupUI eventPopupUI;
 
     private EventDefinition activeEvent;
-    private EventChoice appliedChoice;
     private bool isEventOpen;
     private bool hasAppliedChoice;
-    private bool advanceJourneyOnClose;
     private Action standaloneCompleted;
 
     public bool IsEventOpen => isEventOpen;
 
-    public void OpenEvent(EventDefinition eventDefinition)
-    {
-        OpenInternal(eventDefinition, true, null);
-    }
-
     public void OpenStandaloneEvent(EventDefinition eventDefinition, Action completed = null, bool startWithDialogue = true)
-    {
-        OpenInternal(eventDefinition, false, completed, startWithDialogue);
-    }
-
-    private void OpenInternal(EventDefinition eventDefinition, bool advanceJourney, Action completed, bool startWithDialogue = false)
     {
         if (isEventOpen)
         {
@@ -36,7 +23,7 @@ public sealed class EventController : MonoBehaviour
 
         ResolveReferences();
 
-        if (gameState == null || eventPopupUI == null || (advanceJourney && journeyController == null))
+        if (gameState == null || eventPopupUI == null)
         {
             Debug.LogError($"{nameof(EventController)}: missing required references.", this);
             return;
@@ -55,10 +42,8 @@ public sealed class EventController : MonoBehaviour
         }
 
         activeEvent = eventDefinition;
-        appliedChoice = null;
         hasAppliedChoice = false;
         isEventOpen = true;
-        advanceJourneyOnClose = advanceJourney;
         standaloneCompleted = completed;
 
         eventPopupUI.Open(eventDefinition, gameState, OnChoiceSelected, OnContinuePressed,
@@ -138,7 +123,6 @@ public sealed class EventController : MonoBehaviour
         ApplyInventoryEffect(choice, effect);
 
         hasAppliedChoice = true;
-        appliedChoice = choice;
         eventPopupUI.ShowResult(choice.ResultText);
     }
 
@@ -157,9 +141,9 @@ public sealed class EventController : MonoBehaviour
         if (effect.RemoveAnyCargoQuantity > 0)
         {
             int totalCargo = 0;
-            for (int i = 0; i < gameState.Inventory.SlotCount; i++)
+            for (int i = 0; i < gameState.InventorySlotCount; i++)
             {
-                totalCargo += gameState.Inventory.GetSlot(i)?.Quantity ?? 0;
+                totalCargo += gameState.GetInventorySlot(i).Quantity;
             }
 
             if (totalCargo < effect.RemoveAnyCargoQuantity)
@@ -223,7 +207,6 @@ public sealed class EventController : MonoBehaviour
             return;
         }
 
-        EventEffect effect = appliedChoice?.Effect;
         if (activeEvent.IsOneShot)
         {
             gameState.RegisterCompletedEvent(activeEvent.EventId);
@@ -231,33 +214,19 @@ public sealed class EventController : MonoBehaviour
 
         eventPopupUI.Close();
 
-        bool shouldContinue = effect == null || effect.ContinueJourney;
         isEventOpen = false;
         activeEvent = null;
-        appliedChoice = null;
         hasAppliedChoice = false;
 
-        if (advanceJourneyOnClose)
-        {
-            gameState.AdvanceJourneyStep();
-            if (shouldContinue)
-            {
-                journeyController.ContinueAfterEvent();
-            }
-        }
-        else
-        {
-            Action completed = standaloneCompleted;
-            standaloneCompleted = null;
-            completed?.Invoke();
-        }
+        Action completed = standaloneCompleted;
+        standaloneCompleted = null;
+        completed?.Invoke();
     }
 
     private void ResolveReferences()
     {
         gameState = GameState.Instance != null ? GameState.Instance : gameState;
         gameState ??= FindAnyObjectByType<GameState>();
-        journeyController ??= FindAnyObjectByType<JourneyController>();
         eventPopupUI ??= FindAnyObjectByType<EventPopupUI>(FindObjectsInactive.Include);
     }
 }

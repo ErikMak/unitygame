@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: CITY_Novgorod
   m_EditorClassIdentifier: Assembly-CSharp::CityDefinition
   location: 3
-  displayName: "\u0412\u0435\u043B\u0438\u043A\u0438\u0439 \u041D\u043E\u0432\u0433\u043E\u0440\u043E\u0434"
   firstVisitEvent: {fileID: 11400000, guid: 2179f0fe8016d5e4aa118dc0d6140a90, type: 2}
   returnVisitEvent: {fileID: 11400000, guid: ec01750893383d94a85808b8f7c17353, type: 2}
   churchEvent: {fileID: 11400000, guid: 8a196b790a72e414c86a2e704deb98fc, type: 2}

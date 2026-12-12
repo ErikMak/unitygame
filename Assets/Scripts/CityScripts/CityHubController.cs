@@ -7,6 +7,7 @@ public sealed class CityHubController : MonoBehaviour
 {
     [SerializeField] private string mapSceneName = "MapScene";
     [SerializeField] private List<CityDefinition> cityDefinitions = new();
+    [SerializeField] private GameObject fallbackWorldModel;
     private Button cityNameText;
     private Label dateText;
     private Label statusText;
@@ -24,25 +25,24 @@ public sealed class CityHubController : MonoBehaviour
     private HanseaticHudView hud;
     private CityDefinition city;
     private bool isLoadingScene;
+    private bool hasCityEntry;
+    private string cityDisplayName;
 
     private void Start()
     {
         BuildHud();
         gameState = GameState.Instance;
-        if (!ValidateEntry())
+        hasCityEntry = gameState != null && gameState.IsNewGameInitialized && !string.IsNullOrEmpty(gameState.CurrentCityName);
+        leaveCityButton.clicked += LeaveCity;
+        if (!hasCityEntry)
         {
             SetButtonsInteractable(false);
+            leaveCityButton.SetEnabled(true);
             return;
         }
 
         city = cityDefinitions.Find(item => item != null && item.Location == gameState.CurrentLocation);
-        if (city == null)
-        {
-            Debug.LogError($"{nameof(CityHubController)}: no city definition for {gameState.CurrentLocation}.", this);
-            SetButtonsInteractable(false);
-            return;
-        }
-
+        cityDisplayName = gameState.CurrentCityName;
         BuildCityWorld();
         WireButtons();
         SetButtonsInteractable(true);
@@ -52,7 +52,7 @@ public sealed class CityHubController : MonoBehaviour
 
     private void Update()
     {
-        if (leaveCityButton == null || gameState == null || isLoadingScene)
+        if (leaveCityButton == null || !hasCityEntry || isLoadingScene)
         {
             return;
         }
@@ -72,7 +72,7 @@ public sealed class CityHubController : MonoBehaviour
 
     public void LeaveCity()
     {
-        if (isLoadingScene || gameState == null || !CanLeaveCity())
+        if (isLoadingScene || !CanLeaveCity())
         {
             return;
         }
@@ -81,30 +81,23 @@ public sealed class CityHubController : MonoBehaviour
         leaveCityButton.SetEnabled(false);
         ClosePanels();
 
-        if (!gameState.TryCompleteCurrentLocationStep())
-        {
-            isLoadingScene = false;
-            Debug.LogError($"{nameof(CityHubController)}: current step is not a Location step.", this);
-            return;
-        }
-
         SceneManager.LoadScene(mapSceneName);
     }
 
     public void OpenGermanCourt()
     {
-        if (!CanOpenPanel() || eventController == null)
+        if (!CanOpenPanel() || eventController == null || city == null)
         {
             return;
         }
 
-        int visits = gameState.GetCityVisitCount(gameState.CurrentLocation);
+        int visits = gameState.CurrentCityVisitCount;
         OpenCityEvent(visits > 1 ? city.ReturnVisitEvent : city.FirstVisitEvent);
     }
 
     public void OpenChurch()
     {
-        if (!CanOpenPanel() || city.ChurchEvent == null)
+        if (!CanOpenPanel() || city == null || city.ChurchEvent == null)
         {
             return;
         }
@@ -147,34 +140,15 @@ public sealed class CityHubController : MonoBehaviour
         inventoryPanel?.Hide();
     }
 
-    private bool ValidateEntry()
-    {
-        if (gameState != null && gameState.IsNewGameInitialized && gameState.MapNode >= 0)
-            return gameState.Inventory != null;
-        if (gameState == null || !gameState.IsNewGameInitialized || !gameState.HasCurrentJourneyStep)
-        {
-            Debug.LogError($"{nameof(CityHubController)}: persistent initialized GameState is required.", this);
-            return false;
-        }
-
-        JourneyStep step = gameState.CurrentJourneyStep;
-        if (step.StepType != JourneyStepType.Location || step.DestinationLocation != gameState.CurrentLocation)
-        {
-            Debug.LogError($"{nameof(CityHubController)}: current route step is not the active city Location.", this);
-            return false;
-        }
-
-        return gameState.Inventory != null;
-    }
-
     private void BuildCityWorld()
     {
         Camera camera = Camera.main;
-        if (city.WorldModel == null || camera == null)
+        GameObject worldModel = city != null && city.WorldModel != null ? city.WorldModel : fallbackWorldModel;
+        if (worldModel == null || camera == null)
             return;
 
-        GameObject model = Instantiate(city.WorldModel, Vector3.zero, Quaternion.identity);
-        model.name = city.DisplayName;
+        GameObject model = Instantiate(worldModel, Vector3.zero, Quaternion.identity);
+        model.name = cityDisplayName;
         Renderer[] renderers = model.GetComponentsInChildren<Renderer>();
         if (renderers.Length == 0)
             return;
@@ -230,7 +204,6 @@ public sealed class CityHubController : MonoBehaviour
         churchButton.clicked += OpenChurch;
         portButton.clicked += OpenInventory;
         inventoryButton.clicked += OpenInventory;
-        leaveCityButton.clicked += LeaveCity;
     }
 
     private void OpenCityEvent(EventDefinition definition)
@@ -253,7 +226,7 @@ public sealed class CityHubController : MonoBehaviour
 
     private bool CanOpenPanel()
     {
-        return !isLoadingScene && (eventController == null || !eventController.IsEventOpen);
+        return hasCityEntry && !isLoadingScene && (eventController == null || !eventController.IsEventOpen);
     }
 
     private bool CanLeaveCity()
@@ -267,7 +240,7 @@ public sealed class CityHubController : MonoBehaviour
     {
         if (cityNameText != null)
         {
-            cityNameText.text = city.DisplayName;
+            cityNameText.text = cityDisplayName;
         }
 
         if (dateText != null)

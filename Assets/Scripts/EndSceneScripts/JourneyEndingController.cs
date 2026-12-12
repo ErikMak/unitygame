@@ -28,8 +28,7 @@ public sealed class JourneyEndingController : MonoBehaviour
         if (document == null) return;
         GameState state = GameState.Instance;
         bool available = state != null && state.IsNewGameInitialized;
-        bool success = available && state.IsGameFinished && state.Gold >= state.RequiredGoldForSuccess &&
-            state.DaysElapsed <= state.MaximumDaysForSuccess;
+        bool success = available && state.IsJourneySuccessful;
         document.Root.Q<Label>("title").text = success ? "Путешествие завершено" : "Путешествие окончено";
         document.Root.Q<Label>("summary").text = available
             ? $"Золото: {state.StartingGold} → {state.Gold}\nДней в пути: {state.DaysElapsed}"

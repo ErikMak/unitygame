@@ -227,6 +227,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JourneyController
   speed: 0.12
   encounterDistance: 0.7
+  encounters:
+  - {fileID: 11400000, guid: 4aa15787c23908c4eaaa908822f710cc, type: 2}
+  - {fileID: 11400000, guid: 17d7514bfea29214e8db55b19559762e, type: 2}
+  - {fileID: 11400000, guid: 3af7a78faf7369b4892ddbd0f4eecaa1, type: 2}
+  - {fileID: 11400000, guid: 260f965260ac66a45bea70e15f3efdfa, type: 2}
+  - {fileID: 11400000, guid: 162fc6d61bc971843a82d229c6ee28c3, type: 2}
 --- !u!4 &165474231
 Transform:
   m_ObjectHideFlags: 0
@@ -255,7 +261,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventController
   gameState: {fileID: 1204045604}
-  journeyController: {fileID: 165474228}
   eventPopupUI: {fileID: 1309586719}
 --- !u!1 &294153107
 GameObject:
@@ -1251,8 +1256,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameState
   MapNode: -1
   startingGold: 100
-  rules: {fileID: 0}
-  route: {fileID: 11400000, guid: b38bb542c81206f4ead9f52957fc8fef, type: 2}
+  rules: {fileID: 11400000, guid: 03d7cdb3d03051a4eb661e1d0e14c06c, type: 2}
   inventory:
     slots:
     - item: {fileID: 0}
@@ -1271,12 +1275,6 @@ MonoBehaviour:
       quantity: 0
     - item: {fileID: 0}
       quantity: 0
-  startYear: 1200
-  startMonth: 5
-  startDay: 1
-  cityVisitCounts: []
-  processedLocationStepIndices: 
-  completedEventIds: []
 --- !u!4 &1204045605
 Transform:
   m_ObjectHideFlags: 0

@@ -5,5 +5,6 @@ public enum LocationId
     Ladoga,
     Novgorod,
     Torzhok,
-    BalticReturn
+    BalticReturn,
+    OtherCity
 }

@@ -13,7 +13,7 @@ public static class GlobalMapSmokeTests
         {
             if(!Application.isPlaying || j==null) throw new Exception("Run in MapScene Play mode");
             if(j.State!=JourneyControllerState.StoppedAtLocation || j.ChoiceCount<1) throw new Exception("Initial city/directions missing");
-            var g=JsonUtility.FromJson<RoadGraph>(Resources.Load<TextAsset>("Hanseatic/Map/RoadGraph").text);
+            var g=RoadGraph.Load();
             var state=GameState.Instance;
             int start=state.MapNode;
             int edge=Array.FindIndex(g.edges,e=>e.a==start || e.b==start);

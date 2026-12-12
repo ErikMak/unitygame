@@ -1629,6 +1629,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CityHubController
   mapSceneName: MapScene
+  fallbackWorldModel: {fileID: 919132149155446097, guid: eb7ce1afbe021254ebf663f1466d7b97, type: 3}
   cityDefinitions:
   - {fileID: 11400000, guid: c2e8685b9d41b3f4781a9275854e9e6e, type: 2}
   - {fileID: 11400000, guid: 7ad1f5b3dac453d4bb317a9bab564290, type: 2}
@@ -1648,7 +1649,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventController
   gameState: {fileID: 0}
-  journeyController: {fileID: 0}
   eventPopupUI: {fileID: 859625086}
 --- !u!114 &640113963
 MonoBehaviour:
@@ -2393,77 +2393,6 @@ RectTransform:
   m_AnchoredPosition: {x: -105, y: -132}
   m_SizeDelta: {x: 590, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1102367636
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1102367638}
-  - component: {fileID: 1102367637}
-  m_Layer: 0
-  m_Name: GameState
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1102367637
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1102367636}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 792ceacc9da3e1042911bee9a18980c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameState
-  startingGold: 100
-  rules: {fileID: 0}
-  route: {fileID: 11400000, guid: b38bb542c81206f4ead9f52957fc8fef, type: 2}
-  inventory:
-    slots:
-    - item: {fileID: 0}
-      quantity: 0
-    - item: {fileID: 0}
-      quantity: 0
-    - item: {fileID: 0}
-      quantity: 0
-    - item: {fileID: 0}
-      quantity: 0
-    - item: {fileID: 0}
-      quantity: 0
-    - item: {fileID: 0}
-      quantity: 0
-    - item: {fileID: 0}
-      quantity: 0
-    - item: {fileID: 0}
-      quantity: 0
-  startYear: 1200
-  startMonth: 5
-  startDay: 1
-  cityVisitCounts: []
-  processedLocationStepIndices: 
-  completedEventIds: []
---- !u!4 &1102367638
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1102367636}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1102916298
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3981,5 +3910,4 @@ SceneRoots:
   - {fileID: 997609060}
   - {fileID: 635540718}
   - {fileID: 367792872}
-  - {fileID: 1102367638}
   - {fileID: 859625085}
