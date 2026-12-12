@@ -4,6 +4,10 @@ using System;
 
 public class GameState : MonoBehaviour
 {
+    public int MapNode = -1;
+    public readonly HashSet<int> VisitedMapCities = new();
+    public readonly HashSet<int> RevealedMapCells = new();
+    public readonly List<Vector2> MapTrail = new();
     public static GameState Instance { get; private set; }
 
     [SerializeField, Min(0)] private int startingGold = 100;
@@ -36,6 +40,8 @@ public class GameState : MonoBehaviour
     public int Gold => gold;
     public int CurrentJourneyStepIndex => currentJourneyStepIndex;
     public int DaysElapsed => daysElapsed;
+    public string ElapsedTimeText => $"{daysElapsed} {DayWord(daysElapsed)} 0 часов";
+    private static string DayWord(int value) => value % 100 >= 11 && value % 100 <= 14 ? "дней" : value % 10 == 1 ? "день" : value % 10 >= 2 && value % 10 <= 4 ? "дня" : "дней";
     public DateTime CurrentDate => CreateStartDate().AddDays(daysElapsed);
     public LocationId CurrentLocation => currentLocation;
     public bool IsNewGameInitialized => isNewGameInitialized;
@@ -123,6 +129,10 @@ public class GameState : MonoBehaviour
 
     public void StartNewGame()
     {
+        MapNode = -1;
+        VisitedMapCities.Clear();
+        RevealedMapCells.Clear();
+        MapTrail.Clear();
         gold = Mathf.Max(0, StartingGold);
         currentJourneyStepIndex = 0;
         daysElapsed = 0;
@@ -221,6 +231,18 @@ public class GameState : MonoBehaviour
         return record != null ? record.Count : 0;
     }
 
+    public void RegisterMapCityVisit(LocationId location)
+    {
+        SetCurrentLocation(location);
+        LocationVisitRecord record = cityVisitCounts.Find(item => item.Location == location);
+        if (record == null)
+        {
+            record = new LocationVisitRecord(location);
+            cityVisitCounts.Add(record);
+        }
+        record.Increment();
+    }
+
     public bool TryRegisterCurrentLocationVisit()
     {
         JourneyStep step = CurrentJourneyStep;
@@ -249,6 +271,7 @@ public class GameState : MonoBehaviour
 
     public bool TryCompleteCurrentLocationStep()
     {
+        if (MapNode >= 0) return true;
         JourneyStep step = CurrentJourneyStep;
         if (step == null || step.StepType != JourneyStepType.Location)
         {

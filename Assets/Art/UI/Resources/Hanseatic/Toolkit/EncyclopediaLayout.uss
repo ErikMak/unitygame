@@ -1,0 +1,29 @@
+#frame { background-color:white; color:black; }
+#left-page { position:absolute; left:0; top:0; width:909px; height:1080px; background-color:#d9d9d9; }
+#top-border, #bottom-border { position:absolute; left:0; width:1920px; height:35px; overflow:hidden; }
+#top-border { top:35px; }
+#bottom-border { top:1011px; }
+#top-border-first, #bottom-border-first { position:absolute; left:0; top:0; width:1214px; height:34px; }
+#top-border-last, #bottom-border-last { position:absolute; left:1208px; top:1px; width:1214px; height:34px; }
+#list-decoration-top { position:absolute; left:68px; top:120px; width:444px; height:51px; }
+#list-decoration-bottom { position:absolute; left:68px; top:932px; width:444px; height:51px; scale:1 -1; }
+#terms { position:absolute; left:22px; top:193px; width:513px; height:646px; }
+.term { height:60px; flex-shrink:0; background-color:rgba(0,0,0,0); color:#78787f; font-size:30px; padding:0 40px; }
+.term:hover, .term.selected { color:black; }
+.term-marker { position:absolute; width:36px; height:34px; top:13px; display:none; }
+.term-marker-left { left:12px; }
+.term-marker-right { right:12px; }
+.term.selected > .term-marker { display:flex; }
+#article-image { position:absolute; left:566px; top:184px; width:575px; height:788px; -unity-background-scale-mode:scale-to-fit; }
+#article-heading { position:absolute; left:1260.16px; top:170px; width:573.23px; height:58.89px; flex-direction:row; align-items:center; }
+#article-title { width:461.42px; font-size:40px; color:black; }
+#heading-left, #heading-right { width:55.907px; height:55.907px; flex-shrink:0; }
+#article-body { position:absolute; left:1241px; top:229px; width:612px; height:630px; }
+#article-description { font-size:30px; color:black; -unity-text-align:middle-center; min-height:630px; white-space:normal; }
+.encyclopedia-control { position:absolute; width:95px; height:95px; border-radius:20px; background-color:#141318; align-items:center; justify-content:center; padding:0; }
+#CloseEncyclopediaButton { left:1802px; top:23px; }
+#PreviousSlideButton { left:1441px; top:888px; }
+#NextSlideButton { left:1557px; top:887px; }
+#close-icon { width:80px; height:80px; }
+#previous-icon, #next-icon { width:89px; height:89px; }
+#previous-icon { scale:-1 1; }

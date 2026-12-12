@@ -57,6 +57,7 @@ public sealed class CityHubController : MonoBehaviour
             return;
         }
 
+        if (dateText != null) dateText.text = gameState.ElapsedTimeText;
         bool eventOpen = eventController != null && eventController.IsEventOpen;
         bool marketOpen = marketPanel != null && marketPanel.activeSelf;
         bool dragging = inventoryPanel != null && inventoryPanel.IsDragging;
@@ -148,6 +149,8 @@ public sealed class CityHubController : MonoBehaviour
 
     private bool ValidateEntry()
     {
+        if (gameState != null && gameState.IsNewGameInitialized && gameState.MapNode >= 0)
+            return gameState.Inventory != null;
         if (gameState == null || !gameState.IsNewGameInitialized || !gameState.HasCurrentJourneyStep)
         {
             Debug.LogError($"{nameof(CityHubController)}: persistent initialized GameState is required.", this);
@@ -269,7 +272,7 @@ public sealed class CityHubController : MonoBehaviour
 
         if (dateText != null)
         {
-            dateText.text = gameState.CurrentDate.ToString("dd MM yyyy");
+            dateText.text = gameState.ElapsedTimeText;
         }
     }
 

@@ -1,455 +1,133 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public sealed class JourneyController : MonoBehaviour
 {
-    private const float PlayerUnitHeight = 0.20f;
-    private const float DefaultTravelDuration = 1.00f;
-    private const float NextStepDelaySeconds = 0.25f;
-
-    [SerializeField] private GameState gameState;
-    [SerializeField] private MapPointRegistry pointRegistry;
-    [SerializeField] private JourneyPathRegistry pathRegistry;
-    [SerializeField] private EventController eventController;
-    [SerializeField] private Transform playerUnit;
-
-    [SerializeField, Min(0.001f)] private float waypointArrivalDistance = 0.05f;
-    [SerializeField, Min(0f)] private float rotationSpeedDegrees = 240f;
-    [SerializeField, Min(0f)] private float startDelaySeconds = 0.50f;
-    [SerializeField] private bool autoStart = true;
-    [SerializeField] private string citySceneName = "CityScene";
-    [SerializeField] private string endSceneName = "EndScene";
-
-    [SerializeField] private JourneyControllerState state = JourneyControllerState.Initializing;
-
-    private Coroutine processingCoroutine;
-    private Coroutine eventContinuationCoroutine;
-    private int completedStepIndex = -1;
-
-    public JourneyControllerState State => state;
-
+    [SerializeField, Min(.01f)] private float speed = .12f;
+    [SerializeField, Min(.1f)] private float encounterDistance = .7f;
+    private RoadGraph graph;
+    private RoadMapView view;
+    private EventController events;
+    private GameState game;
+    private RoadEdge active;
+    private int pointIndex;
+    private bool reverse;
+    private float distanceSinceEvent, dayDistance;
+    private Vector2 position;
+    private readonly List<int> choices = new();
+    private readonly List<EventDefinition> encounters = new();
+    public JourneyControllerState State { get; private set; }
+    public bool IsPaused { get; set; }
+    public bool IsUiBlocked { get; set; }
+    public string LocationName => graph == null ? "" : graph.nodes[game.MapNode].city;
+    public Vector2 Position => position;
+    public int ChoiceCount => choices.Count;
+    public bool CanEnterCity => State == JourneyControllerState.StoppedAtLocation && TryCity(LocationName, out _);
+    public void EnterCity()
+    {
+        if (!CanEnterCity || IsPaused || !TryCity(LocationName, out LocationId location)) return;
+        game.SetCurrentLocation(location);
+        UnityEngine.SceneManagement.SceneManager.LoadScene("CityScene");
+    }
+    private static bool TryCity(string name, out LocationId location)
+    {
+        location = name switch { "Орешек" => LocationId.Oreshek, "Ладога" => LocationId.Ladoga,
+            "Новгород" => LocationId.Novgorod, "Торжок" => LocationId.Torzhok, _ => LocationId.NevaMouth };
+        return location != LocationId.NevaMouth;
+    }
     private void Start()
     {
-        StartProcessing();
+        game = GameState.Instance;
+        if (game == null) { State = JourneyControllerState.Error; Debug.LogError("Global map requires GameState."); return; }
+        if (!game.IsNewGameInitialized) game.StartNewGame();
+        graph = JsonUtility.FromJson<RoadGraph>(Resources.Load<TextAsset>("Hanseatic/Map/RoadGraph").text);
+        if (game.MapNode < 0 || game.MapNode >= graph.nodes.Length)
+            game.MapNode = Array.FindIndex(graph.nodes, n => n.city == "Орешек");
+        events = FindAnyObjectByType<EventController>();
+        if (game.Route != null)
+            foreach (JourneyStep step in game.Route.Steps)
+                if (step.Event != null && !encounters.Contains(step.Event)) encounters.Add(step.Event);
+        view = gameObject.AddComponent<RoadMapView>();
+        position = graph.nodes[game.MapNode].Position;
+        view.Initialize(graph, this, game);
+        StopAtNode();
     }
-
-    public void StartProcessing()
+    public void ContinueAfterEvent() { if (State == JourneyControllerState.StoppedAtEvent) State = JourneyControllerState.Moving; }
+    public void Choose(int edgeIndex)
     {
-        if (processingCoroutine != null)
-        {
-            StopCoroutine(processingCoroutine);
-        }
-
-        processingCoroutine = StartCoroutine(InitializeAndRun());
+        if (IsPaused || IsUiBlocked || State == JourneyControllerState.Moving || State == JourneyControllerState.StoppedAtEvent || !choices.Contains(edgeIndex)) return;
+        active = graph.edges[edgeIndex]; reverse = active.b == game.MapNode;
+        pointIndex = reverse ? active.points.Length - 2 : 1;
+        choices.Clear(); State = JourneyControllerState.Moving;
+        view.SetChoices(choices, game.MapNode);
     }
-
-    public void ContinueAfterEvent()
+    private void Update()
     {
-        if (state != JourneyControllerState.StoppedAtEvent)
+        if (view == null) return;
+        view.Follow(position);
+        if (IsPaused || IsUiBlocked || State != JourneyControllerState.Moving || (events != null && events.IsEventOpen)) return;
+        float budget = speed * Time.deltaTime;
+        while (budget > 0 && State == JourneyControllerState.Moving)
         {
-            return;
-        }
-
-        if (eventContinuationCoroutine != null)
-        {
-            return;
-        }
-
-        state = JourneyControllerState.Waiting;
-        eventContinuationCoroutine = StartCoroutine(ContinueAfterEventRoutine());
-    }
-
-    private IEnumerator InitializeAndRun()
-    {
-        state = JourneyControllerState.Initializing;
-        yield return null;
-
-        if (!ResolveReferences())
-        {
-            state = JourneyControllerState.Error;
-            processingCoroutine = null;
-            yield break;
-        }
-
-        if (gameState.Route == null || gameState.Route.Steps == null || gameState.Route.Steps.Count == 0)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: GameState has no route assigned.", this);
-            state = JourneyControllerState.Error;
-            processingCoroutine = null;
-            yield break;
-        }
-
-        if (!gameState.IsNewGameInitialized)
-        {
-            gameState.StartNewGame();
-        }
-
-        if (!gameState.HasCurrentJourneyStep)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: GameState has no current journey step.", this);
-            state = JourneyControllerState.Error;
-            processingCoroutine = null;
-            yield break;
-        }
-
-        if (!PlacePlayerAtCurrentRoutePosition())
-        {
-            state = JourneyControllerState.Error;
-            processingCoroutine = null;
-            yield break;
-        }
-
-        state = JourneyControllerState.Waiting;
-
-        if (startDelaySeconds > 0f)
-        {
-            yield return WaitUnscaled(startDelaySeconds);
-        }
-
-        if (autoStart)
-        {
-            yield return ProcessCurrentStep();
-        }
-
-        processingCoroutine = null;
-    }
-
-    private bool ResolveReferences()
-    {
-        gameState = GameState.Instance != null ? GameState.Instance : gameState;
-
-        if (gameState == null)
-        {
-            gameState = FindAnyObjectByType<GameState>();
-        }
-
-        if (gameState == null)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: GameState reference is missing.", this);
-            return false;
-        }
-
-        if (pointRegistry == null)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: MapPointRegistry reference is missing.", this);
-            return false;
-        }
-
-        if (pathRegistry == null)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: JourneyPathRegistry reference is missing.", this);
-            return false;
-        }
-
-        if (eventController == null)
-        {
-            eventController = FindAnyObjectByType<EventController>();
-        }
-
-        if (playerUnit == null)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: PlayerUnit reference is missing.", this);
-            return false;
-        }
-
-        return true;
-    }
-
-    private bool PlacePlayerAtCurrentRoutePosition()
-    {
-        MapPointId pointId = GetRestorePointForCurrentStep();
-        return PlacePlayerAtMapPoint(pointId);
-    }
-
-    private bool PlacePlayerAtMapPoint(MapPointId pointId)
-    {
-        if (!pointRegistry.TryGetPoint(pointId, out Transform point))
-        {
-            Debug.LogError($"{nameof(JourneyController)}: unable to restore PlayerUnit at map point '{pointId}'.", this);
-            return false;
-        }
-
-        SetPlayerPosition(point.position);
-        return true;
-    }
-
-    private MapPointId GetRestorePointForCurrentStep()
-    {
-        JourneyStep step = gameState.CurrentJourneyStep;
-        if (step == null)
-        {
-            return MapPointId.NevaMouth;
-        }
-
-        return step.StepType switch
-        {
-            JourneyStepType.Travel => step.StartPoint,
-            JourneyStepType.Location => step.EndPoint,
-            JourneyStepType.Event => step.StartPoint,
-            JourneyStepType.Ending => step.EndPoint,
-            _ => step.StartPoint
-        };
-    }
-
-    private IEnumerator ProcessCurrentStep()
-    {
-        if (!gameState.HasCurrentJourneyStep)
-        {
-            state = JourneyControllerState.Finished;
-            yield break;
-        }
-
-        JourneyStep step = gameState.CurrentJourneyStep;
-        switch (step.StepType)
-        {
-            case JourneyStepType.Travel:
-                yield return ProcessTravelStep(step, gameState.CurrentJourneyStepIndex);
-                break;
-            case JourneyStepType.Location:
-                PlacePlayerAtMapPoint(step.EndPoint);
-                state = JourneyControllerState.StoppedAtLocation;
-                if (!gameState.TryRegisterCurrentLocationVisit())
+            Vector2 target = active.points[pointIndex].Position;
+            float distance = Vector2.Distance(position, target), moved = Mathf.Min(budget, distance);
+            Vector2 previous = position;
+            position = Vector2.MoveTowards(position, target, moved);
+            view.Reveal(previous, position); budget -= moved;
+            distanceSinceEvent += moved; dayDistance += moved;
+            if (dayDistance >= .5f) { dayDistance -= .5f; game.AddDays(1); }
+            if (distance <= moved + .000001f)
+            {
+                pointIndex += reverse ? -1 : 1;
+                if (pointIndex < 0 || pointIndex >= active.points.Length)
                 {
-                    Debug.LogError($"{nameof(JourneyController)}: failed to register location step '{step.Id}'.", this);
-                    state = JourneyControllerState.Error;
-                    break;
+                    game.MapNode = reverse ? active.a : active.b; StopAtNode();
                 }
-                Debug.Log($"{nameof(JourneyController)}: stopped at location {step.DestinationLocation}.", this);
-                LoadScene(citySceneName);
-                break;
-            case JourneyStepType.Event:
-                HandleEventStep(step);
-                break;
-            case JourneyStepType.Ending:
-                PlacePlayerAtMapPoint(step.EndPoint);
-                state = JourneyControllerState.Finished;
-                gameState.MarkGameFinished();
-                LoadScene(endSceneName);
-                break;
-            default:
-                state = JourneyControllerState.Error;
-                Debug.LogError($"{nameof(JourneyController)}: unsupported JourneyStepType '{step.StepType}'.", this);
-                break;
-        }
-    }
-
-    private IEnumerator ContinueAfterEventRoutine()
-    {
-        yield return WaitUnscaled(NextStepDelaySeconds);
-        yield return ProcessCurrentStep();
-        eventContinuationCoroutine = null;
-    }
-
-    private void HandleEventStep(JourneyStep step)
-    {
-        state = JourneyControllerState.StoppedAtEvent;
-        processingCoroutine = null;
-
-        if (step.Event == null)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: event step '{step.Id}' has no EventDefinition.", this);
-            state = JourneyControllerState.Error;
-            return;
-        }
-
-        if (gameState.HasCompletedEvent(step.Event.EventId) && step.Event.IsOneShot)
-        {
-            gameState.AdvanceJourneyStep();
-            ContinueAfterEvent();
-            return;
-        }
-
-        if (eventController == null)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: EventController reference is missing.", this);
-            state = JourneyControllerState.Error;
-            return;
-        }
-
-        eventController.OpenEvent(step.Event);
-    }
-
-    private IEnumerator ProcessTravelStep(JourneyStep step, int stepIndex)
-    {
-        if (!pathRegistry.TryGetPath(step.StartPoint, step.EndPoint, out IReadOnlyList<Transform> waypoints))
-        {
-            Debug.LogError($"{nameof(JourneyController)}: no path for {step.StartPoint} -> {step.EndPoint}.", this);
-            state = JourneyControllerState.Error;
-            yield break;
-        }
-
-        if (waypoints.Count < 2)
-        {
-            Debug.LogError($"{nameof(JourneyController)}: path {step.StartPoint} -> {step.EndPoint} must contain at least two waypoints.", this);
-            state = JourneyControllerState.Error;
-            yield break;
-        }
-
-        float duration = step.TravelDuration;
-        if (duration <= 0f)
-        {
-            duration = DefaultTravelDuration;
-            Debug.LogWarning($"{nameof(JourneyController)}: step '{step.Id}' has non-positive TravelDuration. Using {DefaultTravelDuration:0.00} second.", this);
-        }
-
-        state = JourneyControllerState.Moving;
-        gameState.SetJourneyProgress(0f);
-        Vector3 originalScale = playerUnit.localScale;
-        float totalDistance = CalculatePathDistance(waypoints);
-        float traveledDistance = 0f;
-
-        if (totalDistance <= Mathf.Epsilon)
-        {
-            SetPlayerPosition(waypoints[^1].position);
-            gameState.SetJourneyProgress(1f);
-        }
-        else
-        {
-            float movementSpeed = totalDistance / duration;
-            for (int i = 1; i < waypoints.Count; i++)
-            {
-                Vector3 start = WithPlayerHeight(playerUnit.position);
-                Vector3 target = WithPlayerHeight(waypoints[i].position);
-                float segmentDistance = Vector3.Distance(start, target);
-                yield return MoveToWaypoint(waypoints[i], movementSpeed, traveledDistance, totalDistance);
-                traveledDistance += segmentDistance;
-                gameState.SetJourneyProgress(Mathf.Clamp01(traveledDistance / totalDistance));
-                playerUnit.localScale = originalScale;
             }
-        }
-
-        if (completedStepIndex != stepIndex)
-        {
-            completedStepIndex = stepIndex;
-            CompleteTravelStep(step);
-        }
-
-        yield return WaitUnscaled(NextStepDelaySeconds);
-        gameState.SetJourneyProgress(1f);
-        yield return ProcessCurrentStep();
-    }
-
-    private IEnumerator MoveToWaypoint(Transform waypoint, float movementSpeed, float completedDistance, float totalDistance)
-    {
-        while (playerUnit != null && waypoint != null)
-        {
-            Vector3 targetPosition = WithPlayerHeight(waypoint.position);
-            Vector3 currentPosition = WithPlayerHeight(playerUnit.position);
-            Vector3 delta = targetPosition - currentPosition;
-            Vector3 flatDirection = new Vector3(delta.x, 0f, delta.z);
-
-            if (flatDirection.magnitude <= waypointArrivalDistance)
-            {
-                yield break;
-            }
-
-            RotatePlayerTowards(flatDirection);
-            Vector3 nextPosition = Vector3.MoveTowards(currentPosition, targetPosition, movementSpeed * Time.unscaledDeltaTime);
-            completedDistance += Vector3.Distance(currentPosition, nextPosition);
-            SetPlayerPosition(nextPosition);
-            gameState.SetJourneyProgress(totalDistance > 0f ? completedDistance / totalDistance : 1f);
-            yield return null;
+            if (State == JourneyControllerState.Moving && distanceSinceEvent >= encounterDistance)
+            { distanceSinceEvent = 0; TryEncounter(); }
         }
     }
-
-    private void RotatePlayerTowards(Vector3 flatDirection)
+    private void TryEncounter()
     {
-        if (flatDirection.sqrMagnitude <= Mathf.Epsilon)
+        if (events == null) return;
+        var available = encounters.FindAll(e => !e.IsOneShot || !game.HasCompletedEvent(e.EventId));
+        if (available.Count == 0) return;
+        State = JourneyControllerState.StoppedAtEvent;
+        events.OpenStandaloneEvent(available[UnityEngine.Random.Range(0, available.Count)], ContinueAfterEvent, startWithDialogue: false);
+        if (!events.IsEventOpen) State = JourneyControllerState.Moving;
+    }
+    private void StopAtNode()
+    {
+        RoadNode node = graph.nodes[game.MapNode]; position = node.Position;
+        if (TryCity(node.city, out LocationId location) && (active != null || !game.VisitedMapCities.Contains(game.MapNode)))
+            game.RegisterMapCityVisit(location);
+        if (!string.IsNullOrEmpty(node.city)) game.VisitedMapCities.Add(game.MapNode);
+        choices.Clear();
+        for (int i = 0; i < graph.edges.Length; i++)
+            if (graph.edges[i].a == game.MapNode || graph.edges[i].b == game.MapNode) choices.Add(i);
+        State = string.IsNullOrEmpty(node.city) ? JourneyControllerState.Waiting : JourneyControllerState.StoppedAtLocation;
+        if (string.IsNullOrEmpty(node.city) && choices.Count == 2 && active != null)
         {
+            int next = choices.Find(i => graph.edges[i] != active);
+            Choose(next);
             return;
         }
-
-        Quaternion targetRotation = Quaternion.LookRotation(flatDirection.normalized, Vector3.up);
-        Quaternion yOnlyTarget = Quaternion.Euler(0f, targetRotation.eulerAngles.y, 0f);
-        Quaternion yOnlyCurrent = Quaternion.Euler(0f, playerUnit.eulerAngles.y, 0f);
-        playerUnit.rotation = Quaternion.RotateTowards(
-            yOnlyCurrent,
-            yOnlyTarget,
-            rotationSpeedDegrees * Time.unscaledDeltaTime);
-    }
-
-    private void CompleteTravelStep(JourneyStep step)
-    {
-        if (pointRegistry.TryGetPoint(step.EndPoint, out Transform endPoint))
-        {
-            SetPlayerPosition(endPoint.position);
-        }
-
-        gameState.AddDays(step.DaysCost);
-
-        if (TryMapPointToLocation(step.EndPoint, out LocationId locationId))
-        {
-            gameState.SetCurrentLocation(locationId);
-        }
-
-        gameState.AdvanceJourneyStep();
-    }
-
-    private static bool TryMapPointToLocation(MapPointId pointId, out LocationId locationId)
-    {
-        return System.Enum.TryParse(pointId.ToString(), out locationId);
-    }
-
-    private static float CalculatePathDistance(IReadOnlyList<Transform> waypoints)
-    {
-        float distance = 0f;
-        for (int i = 1; i < waypoints.Count; i++)
-        {
-            if (waypoints[i - 1] == null || waypoints[i] == null)
-            {
-                continue;
-            }
-
-            distance += Vector3.Distance(WithPlayerHeight(waypoints[i - 1].position), WithPlayerHeight(waypoints[i].position));
-        }
-
-        return distance;
-    }
-
-    private void SetPlayerPosition(Vector3 position)
-    {
-        playerUnit.position = WithPlayerHeight(position);
-        playerUnit.rotation = Quaternion.Euler(0f, playerUnit.eulerAngles.y, 0f);
-    }
-
-    private static Vector3 WithPlayerHeight(Vector3 position)
-    {
-        position.y = PlayerUnitHeight;
-        return position;
-    }
-
-    private static IEnumerator WaitUnscaled(float seconds)
-    {
-        float elapsed = 0f;
-        while (elapsed < seconds)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
-    }
-
-    private void LoadScene(string sceneName)
-    {
-        if (string.IsNullOrWhiteSpace(sceneName))
-        {
-            Debug.LogError($"{nameof(JourneyController)}: target scene name is empty.", this);
-            state = JourneyControllerState.Error;
-            return;
-        }
-
-        SceneManager.LoadScene(sceneName);
+        view.SetChoices(choices, game.MapNode);
     }
 }
-
-public enum JourneyControllerState
+public enum JourneyControllerState { Initializing, Waiting, Moving, StoppedAtLocation, StoppedAtEvent, Finished, Error }
+[Serializable] public sealed class RoadGraph { public RoadNode[] nodes; public RoadEdge[] edges; }
+[Serializable] public sealed class RoadNode
 {
-    Initializing,
-    Waiting,
-    Moving,
-    StoppedAtLocation,
-    StoppedAtEvent,
-    Finished,
-    Error
+    public float x, y;
+    public string city;
+    public Vector2 Position => new((x - .5f) * 8.192f, (y - .5f) * 6.5f);
+}
+[Serializable] public sealed class RoadEdge { public int a, b; public RoadPoint[] points; }
+[Serializable] public sealed class RoadPoint
+{
+    public float x, y;
+    public Vector2 Position => new((x - .5f) * 8.192f, (y - .5f) * 6.5f);
 }

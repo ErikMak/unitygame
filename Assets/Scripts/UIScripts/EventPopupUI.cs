@@ -7,14 +7,12 @@ public sealed class EventPopupUI : MonoBehaviour
 {
     [SerializeField] private GameObject screenBlocker;
     [SerializeField] private GameObject window;
-    [SerializeField] private MapCameraController mapCameraController;
     [SerializeField] private int popupSortingOrder = 100;
 
     private enum Stage { Closed, Introduction, Choice, Result }
 
     private HanseaticDocument document;
     private Stage stage;
-    private bool cameraWasEnabled;
     private Action<EventChoice> onChoice;
     private Action onContinue;
     private VisualElement Root => document.Root;
@@ -33,11 +31,6 @@ public sealed class EventPopupUI : MonoBehaviour
         Show(Root, true);
         onChoice = choiceSelected;
         onContinue = continuePressed;
-        if (mapCameraController != null)
-        {
-            cameraWasEnabled = mapCameraController.enabled;
-            mapCameraController.enabled = false;
-        }
 
         Root.Q<Label>("intro-text").text = definition.Description;
         Root.Q<Label>("choice-text").text = definition.Description;
@@ -90,6 +83,8 @@ public sealed class EventPopupUI : MonoBehaviour
                 if (stage == Stage.Choice) onChoice?.Invoke(choice);
             });
             button.AddToClassList("answer");
+            button.RegisterCallback<PointerEnterEvent>(_ => button.AddToClassList("is-hovered"));
+            button.RegisterCallback<PointerLeaveEvent>(_ => button.RemoveFromClassList("is-hovered"));
             foreach (string side in new[] { "left", "right" })
             {
                 VisualElement border = new() { pickingMode = PickingMode.Ignore };
@@ -140,7 +135,6 @@ public sealed class EventPopupUI : MonoBehaviour
     {
         if (!IsOpen) return;
         stage = Stage.Closed;
-        if (mapCameraController != null) mapCameraController.enabled = cameraWasEnabled;
         Show(Root, false);
         onChoice = null;
         onContinue = null;

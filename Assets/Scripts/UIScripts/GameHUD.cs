@@ -9,6 +9,7 @@ public sealed class GameHUD : MonoBehaviour
 
     private GameState gameState;
     private HanseaticHudView hud;
+    private JourneyController journey;
 
     private void Awake()
     {
@@ -22,6 +23,7 @@ public sealed class GameHUD : MonoBehaviour
             return;
 
         hud = new HanseaticHudView(transform, city: false);
+        journey = FindAnyObjectByType<JourneyController>();
         hud.Inventory.clicked += ToggleInventory;
 
         if (inventoryPanel != null)
@@ -51,6 +53,13 @@ public sealed class GameHUD : MonoBehaviour
     {
         if (hud == null)
             return;
+
+        if (journey != null)
+        {
+            journey.IsUiBlocked = hud.IsMenuOpen || (inventoryPanel != null && inventoryPanel.IsOpen);
+            hud.Location.text = journey.State == JourneyControllerState.Moving ? "Отряд в пути" :
+                string.IsNullOrEmpty(journey.LocationName) ? "Выберите направление" : journey.LocationName;
+        }
 
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
@@ -111,7 +120,7 @@ public sealed class GameHUD : MonoBehaviour
     private void RefreshSummary()
     {
         if (hud == null || gameState == null) return;
-        hud.Time.text = $"День {gameState.DaysElapsed} из {gameState.MaximumDaysForSuccess}";
+        hud.Time.text = gameState.ElapsedTimeText;
         hud.Summary.text = $"Золото: {gameState.Gold}\nГруз: {gameState.GetOccupiedSlotCount()} / {gameState.InventorySlotCount}\nЦель: {gameState.RequiredGoldForSuccess} золота";
     }
 

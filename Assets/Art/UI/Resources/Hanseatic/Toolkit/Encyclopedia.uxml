@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement name="frame">
+    <ui:VisualElement name="left-page" picking-mode="Ignore" />
+    <ui:VisualElement name="top-border" picking-mode="Ignore"><ui:VisualElement name="top-border-first" /><ui:VisualElement name="top-border-last" /></ui:VisualElement>
+    <ui:VisualElement name="bottom-border" picking-mode="Ignore"><ui:VisualElement name="bottom-border-first" /><ui:VisualElement name="bottom-border-last" /></ui:VisualElement>
+    <ui:VisualElement name="list-decoration-top" picking-mode="Ignore" />
+    <ui:ScrollView name="terms" />
+    <ui:VisualElement name="list-decoration-bottom" picking-mode="Ignore" />
+    <ui:VisualElement name="article-image" picking-mode="Ignore" />
+    <ui:VisualElement name="article-heading"><ui:VisualElement name="heading-left" picking-mode="Ignore" /><ui:Label name="article-title" /><ui:VisualElement name="heading-right" picking-mode="Ignore" /></ui:VisualElement>
+    <ui:ScrollView name="article-body"><ui:Label name="article-description" /></ui:ScrollView>
+    <ui:Button name="CloseEncyclopediaButton" class="encyclopedia-control"><ui:VisualElement name="close-icon" picking-mode="Ignore" /></ui:Button>
+    <ui:Button name="PreviousSlideButton" class="encyclopedia-control"><ui:VisualElement name="previous-icon" picking-mode="Ignore" /></ui:Button>
+    <ui:Button name="NextSlideButton" class="encyclopedia-control"><ui:VisualElement name="next-icon" picking-mode="Ignore" /></ui:Button>
+  </ui:VisualElement>
+</ui:UXML>

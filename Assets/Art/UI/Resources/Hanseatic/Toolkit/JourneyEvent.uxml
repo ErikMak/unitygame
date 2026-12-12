@@ -6,6 +6,7 @@
   <ui:VisualElement name="intro-left" picking-mode="Ignore"></ui:VisualElement>
   <ui:VisualElement name="intro-right" picking-mode="Ignore"></ui:VisualElement>
   <ui:VisualElement name="intro-banner" picking-mode="Ignore"></ui:VisualElement>
+  <ui:VisualElement name="intro-border-block" class="border-block" picking-mode="Ignore" />
   <ui:Label name="intro-text" text="" picking-mode="Ignore"></ui:Label>
   <ui:VisualElement name="intro-line" picking-mode="Ignore"></ui:VisualElement>
   <ui:Button name="accept"><ui:VisualElement name="accept-icon" picking-mode="Ignore" /></ui:Button>
@@ -14,13 +15,14 @@
   <ui:VisualElement name="choice-left" picking-mode="Ignore"></ui:VisualElement>
   <ui:VisualElement name="choice-right" picking-mode="Ignore"></ui:VisualElement>
   <ui:VisualElement name="choice-banner" picking-mode="Ignore"></ui:VisualElement>
+  <ui:VisualElement name="choice-border-block" class="border-block" picking-mode="Ignore" />
   <ui:Label name="choice-text" text="" picking-mode="Ignore"></ui:Label>
   <ui:VisualElement name="choice-line" picking-mode="Ignore"></ui:VisualElement>
   <ui:VisualElement name="portrait" picking-mode="Ignore"></ui:VisualElement>
   <ui:VisualElement name="dialog-panel" picking-mode="Ignore"></ui:VisualElement>
   <ui:VisualElement name="cinema-top" picking-mode="Ignore"></ui:VisualElement>
   <ui:VisualElement name="cinema-bottom" picking-mode="Ignore"></ui:VisualElement>
-  <ui:Label name="speaker" text="" picking-mode="Ignore"></ui:Label>
+  <ui:VisualElement name="center-block" picking-mode="Ignore"><ui:Label name="speaker" picking-mode="Ignore" /></ui:VisualElement>
   <ui:Label name="dialog-text" text="" picking-mode="Ignore"></ui:Label>
   <ui:VisualElement name="answers" ></ui:VisualElement>
   </ui:VisualElement>  <ui:VisualElement name="result" >

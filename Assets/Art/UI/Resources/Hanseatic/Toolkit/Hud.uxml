@@ -2,7 +2,7 @@
   <ui:VisualElement name="frame" picking-mode="Ignore">
     <ui:VisualElement name="time" class="hud-tile" picking-mode="Ignore"><ui:Label name="time-value" text="" picking-mode="Ignore" /><ui:VisualElement name="time-icon-tile" picking-mode="Ignore" /><ui:VisualElement name="sun-icon" picking-mode="Ignore" /></ui:VisualElement>
     <ui:Button name="relations" class="hud-tile icon-button"><ui:VisualElement name="relations-icon" picking-mode="Ignore" /></ui:Button><ui:Button name="inventory" class="hud-tile icon-button"><ui:VisualElement name="inventory-icon" picking-mode="Ignore" /></ui:Button><ui:Button name="leave" class="hud-tile icon-button"><ui:VisualElement name="leave-icon" picking-mode="Ignore" /></ui:Button><ui:Button name="menu" class="hud-tile icon-button"><ui:VisualElement name="menu-icon" picking-mode="Ignore" /></ui:Button>
-    <ui:Button name="location" class="hud-tile" />
+    <ui:Button name="EncyclopediaButton" class="hud-tile icon-button"><ui:VisualElement name="encyclopedia-icon" picking-mode="Ignore" /></ui:Button><ui:Button name="location" class="hud-tile" />
     <ui:VisualElement name="details" class="hud-tile">
       <ui:Label name="summary" text="" picking-mode="Ignore" /><ui:Label name="status" text="" picking-mode="Ignore" />
       <ui:VisualElement name="city-actions" />

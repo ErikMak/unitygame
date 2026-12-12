@@ -21,12 +21,12 @@ public sealed class EventController : MonoBehaviour
         OpenInternal(eventDefinition, true, null);
     }
 
-    public void OpenStandaloneEvent(EventDefinition eventDefinition, Action completed = null)
+    public void OpenStandaloneEvent(EventDefinition eventDefinition, Action completed = null, bool startWithDialogue = true)
     {
-        OpenInternal(eventDefinition, false, completed);
+        OpenInternal(eventDefinition, false, completed, startWithDialogue);
     }
 
-    private void OpenInternal(EventDefinition eventDefinition, bool advanceJourney, Action completed)
+    private void OpenInternal(EventDefinition eventDefinition, bool advanceJourney, Action completed, bool startWithDialogue = false)
     {
         if (isEventOpen)
         {
@@ -62,7 +62,7 @@ public sealed class EventController : MonoBehaviour
         standaloneCompleted = completed;
 
         eventPopupUI.Open(eventDefinition, gameState, OnChoiceSelected, OnContinuePressed,
-            startWithDialogue: !advanceJourney);
+            startWithDialogue: startWithDialogue);
     }
 
     public void SelectChoice(EventChoice choice)

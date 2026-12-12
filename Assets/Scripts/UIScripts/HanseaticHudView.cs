@@ -6,6 +6,7 @@ using static HanseaticDocument;
 internal sealed class HanseaticHudView : System.IDisposable
 {
     private readonly HanseaticDocument document;
+    private readonly EncyclopediaNavigation encyclopedia;
     private VisualElement Root => document.Root;
     public Label Time => Root.Q<Label>("time-value");
     public Button Location => Root.Q<Button>("location");
@@ -13,7 +14,7 @@ internal sealed class HanseaticHudView : System.IDisposable
     public Label Summary => Root.Q<Label>("summary");
     public Button Inventory => Root.Q<Button>("inventory");
     public Button Leave => Root.Q<Button>("leave");
-    public bool IsMenuOpen => Root.Q("confirm").style.display.value == DisplayStyle.Flex;
+    public bool IsMenuOpen => EncyclopediaNavigation.IsOpen || Root.Q("confirm").style.display.value == DisplayStyle.Flex;
 
     public HanseaticHudView(Transform parent, bool city)
     {
@@ -29,6 +30,11 @@ internal sealed class HanseaticHudView : System.IDisposable
             Art(Root.Q(name + "-icon"), "Hud/" + char.ToUpperInvariant(name[0]) + name.Substring(1));
         }
         Art(Root.Q("sun-icon"), "Hud/Sun");
+        encyclopedia = parent.gameObject.AddComponent<EncyclopediaNavigation>();
+        Button encyclopediaButton = Root.Q<Button>("EncyclopediaButton");
+        Art(Root.Q("encyclopedia-icon"), "Encyclopedia/Book");
+        encyclopediaButton.tooltip = "Энциклопедия";
+        encyclopediaButton.clicked += () => encyclopedia.Open(encyclopediaButton);
         Root.Q<Button>("relations").SetEnabled(false);
         Inventory.tooltip = "Инвентарь";
         Leave.tooltip = "Покинуть город";
@@ -66,5 +72,9 @@ internal sealed class HanseaticHudView : System.IDisposable
         return action;
     }
 
-    public void Dispose() => document.Dispose();
+    public void Dispose()
+    {
+        if (encyclopedia != null) Object.Destroy(encyclopedia);
+        document.Dispose();
+    }
 }

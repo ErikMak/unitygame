@@ -1,5 +1,5 @@
 #frame { align-items:center; justify-content:center; }
-#card { width:1160px; padding:42px 56px; background-color:rgba(20,19,24,0.95); border-radius:25px; }
+#card { width:1160px; padding:42px 56px; background-color:rgba(20,19,24,0.99); border-radius:25px; }
 #title { font-size:48px; margin-bottom:20px; }
 #summary { font-size:32px; margin-bottom:24px; }
 #body { max-height:500px; }

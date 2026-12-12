@@ -1,0 +1,1 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:VisualElement name="frame"><ui:VisualElement name="result-panel"/><ui:VisualElement name="result-line"/><ui:Label name="result-text"/><ui:Button name="visit" text="Посетить город" class="outlined-action"/><ui:Button name="dismiss" text="Остаться на карте"/></ui:VisualElement></ui:UXML>

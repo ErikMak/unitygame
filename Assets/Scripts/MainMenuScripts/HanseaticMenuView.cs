@@ -24,8 +24,8 @@ internal sealed class HanseaticMenuView
         foreach (Button item in root.Q("menu").Query<Button>().ToList())
         {
             if (!item.enabledSelf) continue;
-            item.RegisterCallback<FocusInEvent>(_ => Art(item, "Menu/Focus"));
-            item.RegisterCallback<FocusOutEvent>(_ => item.style.backgroundImage = StyleKeyword.Null);
+            item.RegisterCallback<PointerEnterEvent>(_ => Art(item, "Menu/Focus"));
+            item.RegisterCallback<PointerLeaveEvent>(_ => item.style.backgroundImage = StyleKeyword.Null);
         }
         DecorateAction(root.Q<Button>("save"), "Menu/GoldFinial");
         Wire("save", () =>
@@ -69,6 +69,9 @@ internal sealed class HanseaticMenuView
         {
             int delta = direction;
             Button arrow = root.Q<Button>((delta < 0 ? "prev" : "next") + index);
+            VisualElement icon = arrow.Q(className: "setting-arrow-icon");
+            icon.EnableInClassList("left", delta < 0);
+            Art(icon, "Menu/Caret");
             arrow.SetEnabled(step != null);
             arrow.clicked += () =>
             {

@@ -1,0 +1,9 @@
+.hanseatic-root { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+#map-overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.map-arrow { position: absolute; width: 58px; height: 44px; font-size: 34px; color: rgb(230,230,235); background-color: rgba(15,18,24,.9); border-width: 2px; border-color: white; border-radius: 6px; padding: 0; margin: 0; }
+.map-arrow:hover { color: rgb(255,187,78); border-color: rgb(255,187,78); }
+.map-city { position: absolute; width: 240px; height: 36px; -unity-text-align: middle-center; color: rgb(217,217,217); background-color: rgba(20,19,24,.95); border-radius: 10px; font-size: 20px; }
+#map-status { position: absolute; left: 35%; right: 35%; bottom: 28px; height: 48px; background-color: rgba(20,19,24,.95); color: rgb(217,217,217); -unity-text-align: middle-center; font-size: 22px; border-radius: 10px; }
+
+.map-arrow, .map-arrow:hover { background-color: transparent; border-width: 0; -unity-background-scale-mode: scale-to-fit; }
+.map-city { width:319px; height:44px; font-size:24px; }
