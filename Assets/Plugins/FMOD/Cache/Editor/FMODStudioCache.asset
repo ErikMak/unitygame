@@ -1,0 +1,2000 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8617623798256836033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/River Loop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/River Loop
+  Guid:
+    Data1: -1539826769
+    Data2: 1278544159
+    Data3: 1412384147
+    Data4: -2017394034
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-8306507760681455200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/Forest02
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/Forest02
+  Guid:
+    Data1: -179263650
+    Data2: 1280581132
+    Data3: 1849360315
+    Data4: 173092747
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60084
+--- !u!114 &-8259978887041669195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Click01
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Click01
+  Guid:
+    Data1: 1904289834
+    Data2: 1093687712
+    Data3: 1003301521
+    Data4: -1979541855
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-8117883938259914589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/ambience_guitar
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/ambience_guitar
+  Guid:
+    Data1: 1463344009
+    Data2: 1159914575
+    Data3: -1038748245
+    Data4: -1222800374
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 326000
+--- !u!114 &-7475319178641225060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Sea
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Sea
+  Guid:
+    Data1: -1953462808
+    Data2: 1311335392
+    Data3: 1557705615
+    Data4: -535257226
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-7152376812928566566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Inside Day
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Inside Day
+  Guid:
+    Data1: -1331526841
+    Data2: 1084419134
+    Data3: -455538543
+    Data4: 986100942
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-7106127370720449944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Beach Storm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Beach Storm
+  Guid:
+    Data1: -1366077692
+    Data2: 1295577071
+    Data3: -1241957
+    Data4: 1467038108
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-7060070804953846432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Inside Day Storm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Inside Day Storm
+  Guid:
+    Data1: -934205834
+    Data2: 1334026873
+    Data3: 1948426933
+    Data4: 1139261927
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-7030053688305040743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/MedvievalVillage
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/MedvievalVillage
+  Guid:
+    Data1: 475621759
+    Data2: 1296440697
+    Data3: 1595058316
+    Data4: 1357134209
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 40440
+--- !u!114 &-7011270363909625793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/From Fantasy Pack/Door Open 1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/From Fantasy Pack/Door Open 1
+  Guid:
+    Data1: 2095570899
+    Data2: 1301424201
+    Data3: -1653537107
+    Data4: -1826216620
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-6735963436200281385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Forest Night
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Forest Night
+  Guid:
+    Data1: -88898260
+    Data2: 1325578567
+    Data3: 815219605
+    Data4: 1839953300
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-6493871751843361660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/River Stream Loop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/River Stream Loop
+  Guid:
+    Data1: -689789577
+    Data2: 1272174099
+    Data3: 1682370751
+    Data4: 641419540
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-6452114047153765504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/From Fantasy Pack/Chest Close 2
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/From Fantasy Pack/Chest Close 2
+  Guid:
+    Data1: -82884093
+    Data2: 1272833267
+    Data3: -1345357428
+    Data4: -829790677
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-6374880374840512101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Sea Rain
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Sea Rain
+  Guid:
+    Data1: -1433423919
+    Data2: 1086890367
+    Data3: -697594947
+    Data4: 904956308
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-6176997109274237445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/PaperSlide
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/PaperSlide
+  Guid:
+    Data1: 801273666
+    Data2: 1159425389
+    Data3: -2091708280
+    Data4: 791678296
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-6005118968587219127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Forest Day Storm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Forest Day Storm
+  Guid:
+    Data1: 650151102
+    Data2: 1232771493
+    Data3: -2087985512
+    Data4: 618579676
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-5839855887544137821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Cave
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Cave
+  Guid:
+    Data1: -524286004
+    Data2: 1316948621
+    Data3: 1353608102
+    Data4: -1256284771
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-5609861655453684702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/Wind
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/Wind
+  Guid:
+    Data1: 1693102871
+    Data2: 1216307299
+    Data3: 639484076
+    Data4: -662498548
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 344989
+--- !u!114 &-5477932882149321713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Sea Storm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Sea Storm
+  Guid:
+    Data1: 1053676225
+    Data2: 1195271174
+    Data3: 563272591
+    Data4: 721343012
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-5348195112502491859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/From Fantasy Pack/Door Close 1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/From Fantasy Pack/Door Close 1
+  Guid:
+    Data1: -365434139
+    Data2: 1187939551
+    Data3: -2066581629
+    Data4: 578488002
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-5312628702695690672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/Forest01_Stream
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/Forest01_Stream
+  Guid:
+    Data1: 536592973
+    Data2: 1212406130
+    Data3: -706627179
+    Data4: -1329418994
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 123318
+--- !u!114 &-5276596938573503416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Click03
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Click03
+  Guid:
+    Data1: -2102178107
+    Data2: 1225917844
+    Data3: -178564980
+    Data4: 1263787608
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-4979817408488906144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/Birds
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/Birds
+  Guid:
+    Data1: -559623303
+    Data2: 1229285859
+    Data3: -1502650964
+    Data4: 2122434292
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 14333
+--- !u!114 &-4978368604171424411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Inside Night
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Inside Night
+  Guid:
+    Data1: -1255980882
+    Data2: 1158746513
+    Data3: -1224684648
+    Data4: 1179625822
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-4908853403597277390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/From Fantasy Pack/Torch Loop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/From Fantasy Pack/Torch Loop
+  Guid:
+    Data1: -1174669419
+    Data2: 1217951112
+    Data3: 510834361
+    Data4: 1432466359
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 10000
+--- !u!114 &-4446334288253124550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/From Fantasy Pack/Light Torch 1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/From Fantasy Pack/Light Torch 1
+  Guid:
+    Data1: 544663299
+    Data2: 1241940769
+    Data3: -320704586
+    Data4: 1615718651
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-4409167084577675081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Cave Rain
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Cave Rain
+  Guid:
+    Data1: -2113824656
+    Data2: 1103194238
+    Data3: -1282213201
+    Data4: 1492770042
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-4212616935812960666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Beach Rain
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Beach Rain
+  Guid:
+    Data1: 1027949358
+    Data2: 1109170780
+    Data3: -390480984
+    Data4: 555311534
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-3311111784817445865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639327709537497274
+  FileSizes:
+  - Name: 
+    Value: 3824
+  Exists: 1
+--- !u!114 &-3129137353896676414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/Desktop/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 639327709539344982
+  FileSizes: []
+  Exists: 1
+--- !u!114 &-1449638093409669194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Wind_woof
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Wind_woof
+  Guid:
+    Data1: -1672942924
+    Data2: 1133775994
+    Data3: 56446390
+    Data4: 2140730785
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1115459723857183916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Waterfall Loop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Waterfall Loop
+  Guid:
+    Data1: -275468519
+    Data2: 1181064754
+    Data3: 993653679
+    Data4: -1917358935
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &-961089931807505238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Cave Storm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Cave Storm
+  Guid:
+    Data1: 147186571
+    Data2: 1286278586
+    Data3: -87164750
+    Data4: -464499622
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d32cf7c32a3ed8347bac48ef5ed56d82, type: 3}
+  m_Name: FMODStudioCache
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
+  EditorBanks:
+  - {fileID: -3311111784817445865}
+  - {fileID: 1569838464326981617}
+  - {fileID: 8511036547199447496}
+  - {fileID: -3129137353896676414}
+  - {fileID: 2937024427519748754}
+  - {fileID: 312802125356600858}
+  EditorEvents:
+  - {fileID: -7106127370720449944}
+  - {fileID: 292232802683127554}
+  - {fileID: -5609861655453684702}
+  - {fileID: -1115459723857183916}
+  - {fileID: 179706307802982765}
+  - {fileID: -6735963436200281385}
+  - {fileID: -4212616935812960666}
+  - {fileID: 2055457225561359120}
+  - {fileID: -7152376812928566566}
+  - {fileID: -5312628702695690672}
+  - {fileID: -8306507760681455200}
+  - {fileID: 8568627169909866916}
+  - {fileID: -4409167084577675081}
+  - {fileID: -7060070804953846432}
+  - {fileID: -6493871751843361660}
+  - {fileID: -4979817408488906144}
+  - {fileID: -7030053688305040743}
+  - {fileID: 1385159191282801423}
+  - {fileID: -8117883938259914589}
+  - {fileID: -961089931807505238}
+  - {fileID: 423086761082679458}
+  - {fileID: 6405470989428604002}
+  - {fileID: 8257399673069813172}
+  - {fileID: -4978368604171424411}
+  - {fileID: -8617623798256836033}
+  - {fileID: 1721265073578878936}
+  - {fileID: -6005118968587219127}
+  - {fileID: -5477932882149321713}
+  - {fileID: -5839855887544137821}
+  - {fileID: -6374880374840512101}
+  - {fileID: 7804993137814256403}
+  - {fileID: 8428556175541397929}
+  - {fileID: -7475319178641225060}
+  - {fileID: 95034390155567664}
+  - {fileID: 3007067633591732563}
+  - {fileID: 7735460756550679667}
+  - {fileID: 2503975203921225539}
+  - {fileID: 91043208441937403}
+  - {fileID: 7029619298401078010}
+  - {fileID: -6452114047153765504}
+  - {fileID: -4446334288253124550}
+  - {fileID: 5312229863886714358}
+  - {fileID: 8123841747528828163}
+  - {fileID: 6752690499414054192}
+  - {fileID: -6176997109274237445}
+  - {fileID: 2642034110894033064}
+  - {fileID: 1722559586659599665}
+  - {fileID: -4908853403597277390}
+  - {fileID: -1449638093409669194}
+  - {fileID: -7011270363909625793}
+  - {fileID: 4035049162446362542}
+  - {fileID: -5348195112502491859}
+  - {fileID: 8611927096550018842}
+  - {fileID: 6008599179218108506}
+  - {fileID: 2741186954794259876}
+  - {fileID: 314424452470833965}
+  - {fileID: 875336473413234615}
+  - {fileID: -8259978887041669195}
+  - {fileID: 5116934113766248738}
+  - {fileID: 4413891889203545629}
+  - {fileID: -5276596938573503416}
+  - {fileID: 6174471720020905475}
+  EditorParameters: []
+  MasterBanks:
+  - {fileID: 8511036547199447496}
+  StringsBanks:
+  - {fileID: -3311111784817445865}
+  cacheVersion: 131861
+  cacheTime: 639327709540800834
+  SerializableEventsDict:
+  - key: event:/Ambient/From Fantasy Pack/Beach Storm
+    index: 0
+  - key: event:/Ambient/From Fantasy Pack/Inside Night Storm
+    index: 1
+  - key: event:/Ambient/Wind
+    index: 2
+  - key: event:/Ambient/From Fantasy Pack/Waterfall Loop
+    index: 3
+  - key: event:/Ambient/From Fantasy Pack/Forest Night Rain
+    index: 4
+  - key: event:/Ambient/From Fantasy Pack/Forest Night
+    index: 5
+  - key: event:/Ambient/From Fantasy Pack/Beach Rain
+    index: 6
+  - key: event:/Ambient/From Fantasy Pack/Inside Night Rain
+    index: 7
+  - key: event:/Ambient/From Fantasy Pack/Inside Day
+    index: 8
+  - key: event:/Ambient/Forest01_Stream
+    index: 9
+  - key: event:/Ambient/Forest02
+    index: 10
+  - key: event:/Ambient/River02_Night_Crickets
+    index: 11
+  - key: event:/Ambient/From Fantasy Pack/Cave Rain
+    index: 12
+  - key: event:/Ambient/From Fantasy Pack/Inside Day Storm
+    index: 13
+  - key: event:/Ambient/From Fantasy Pack/River Stream Loop
+    index: 14
+  - key: event:/Ambient/Birds
+    index: 15
+  - key: event:/Ambient/MedvievalVillage
+    index: 16
+  - key: event:/Ambient/Steam01_Night
+    index: 17
+  - key: event:/Ambient/ambience_guitar
+    index: 18
+  - key: event:/Ambient/From Fantasy Pack/Cave Storm
+    index: 19
+  - key: event:/Ambient/From Fantasy Pack/Forest Day Rain
+    index: 20
+  - key: event:/Ambient/From Fantasy Pack/Inside Day Rain
+    index: 21
+  - key: event:/Ambient/From Fantasy Pack/Forest Day
+    index: 22
+  - key: event:/Ambient/From Fantasy Pack/Inside Night
+    index: 23
+  - key: event:/Ambient/From Fantasy Pack/River Loop
+    index: 24
+  - key: event:/Ambient/From Fantasy Pack/Forest Night Storm
+    index: 25
+  - key: event:/Ambient/From Fantasy Pack/Forest Day Storm
+    index: 26
+  - key: event:/Ambient/From Fantasy Pack/Sea Storm
+    index: 27
+  - key: event:/Ambient/From Fantasy Pack/Cave
+    index: 28
+  - key: event:/Ambient/From Fantasy Pack/Sea Rain
+    index: 29
+  - key: event:/Ambient/OldMarketPolish
+    index: 30
+  - key: event:/Ambient/From Fantasy Pack/Beach
+    index: 31
+  - key: event:/Ambient/From Fantasy Pack/Sea
+    index: 32
+  - key: event:/Ambient/River01_Sunrise
+    index: 33
+  - key: event:/Ambient/ShitCrowd
+    index: 34
+  - key: event:/Music/Nothing Else Matters
+    index: 35
+  - key: event:/Music/Medieval Russian Folk Tale
+    index: 36
+  - key: event:/Music/Harpa Lopp
+    index: 37
+  - key: event:/Music/In the Cape Breton Highlands
+    index: 38
+  - key: event:/SFX/From Fantasy Pack/Chest Close 2
+    index: 39
+  - key: event:/SFX/From Fantasy Pack/Light Torch 1
+    index: 40
+  - key: event:/SFX/RoosterScream
+    index: 41
+  - key: event:/SFX/From Fantasy Pack/Light Torch 2
+    index: 42
+  - key: event:/SFX/ChurchBell
+    index: 43
+  - key: event:/SFX/PaperSlide
+    index: 44
+  - key: event:/SFX/From Fantasy Pack/Chest Close 1
+    index: 45
+  - key: event:/SFX/PaperFall
+    index: 46
+  - key: event:/SFX/From Fantasy Pack/Torch Loop
+    index: 47
+  - key: event:/SFX/Wind_woof
+    index: 48
+  - key: event:/SFX/From Fantasy Pack/Door Open 1
+    index: 49
+  - key: event:/SFX/From Fantasy Pack/Clip_The_Grass_01
+    index: 50
+  - key: event:/SFX/From Fantasy Pack/Door Close 1
+    index: 51
+  - key: event:/SFX/PaperCrumple
+    index: 52
+  - key: event:/Ui/Click04
+    index: 53
+  - key: event:/Ui/Notification01
+    index: 54
+  - key: event:/Ui/Notification_Flute
+    index: 55
+  - key: event:/Ui/Inventory_Drop
+    index: 56
+  - key: event:/Ui/Click01
+    index: 57
+  - key: event:/Ui/Click02
+    index: 58
+  - key: event:/Ui/Inventory_Drag
+    index: 59
+  - key: event:/Ui/Click03
+    index: 60
+  - key: event:/Ui/Click00
+    index: 61
+--- !u!114 &91043208441937403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Harpa Lopp
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/Harpa Lopp
+  Guid:
+    Data1: -1019196561
+    Data2: 1105929129
+    Data3: -1606923089
+    Data4: 1256895671
+  Banks:
+  - {fileID: -3129137353896676414}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 71314
+--- !u!114 &95034390155567664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/River01_Sunrise
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/River01_Sunrise
+  Guid:
+    Data1: 962657772
+    Data2: 1163883651
+    Data3: -454743908
+    Data4: -803923934
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60168
+--- !u!114 &179706307802982765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Forest Night Rain
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Forest Night Rain
+  Guid:
+    Data1: -641864923
+    Data2: 1239748509
+    Data3: -264118131
+    Data4: -1436693099
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &292232802683127554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Inside Night Storm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Inside Night Storm
+  Guid:
+    Data1: 1530849799
+    Data2: 1164728704
+    Data3: 1756769193
+    Data4: -849632646
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &312802125356600858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Ui .bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/Desktop/Ui .bank
+  Name: 'Ui '
+  StudioPath: 'bank:/Ui '
+  lastModified: 639327709540800834
+  FileSizes: []
+  Exists: 1
+--- !u!114 &314424452470833965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Notification_Flute
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Notification_Flute
+  Guid:
+    Data1: 15465998
+    Data2: 1166640064
+    Data3: 1334285700
+    Data4: -196589498
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &423086761082679458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Forest Day Rain
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Forest Day Rain
+  Guid:
+    Data1: 335681183
+    Data2: 1145043670
+    Data3: -957374325
+    Data4: 1508822645
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &875336473413234615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Inventory_Drop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Inventory_Drop
+  Guid:
+    Data1: -1977177815
+    Data2: 1235880628
+    Data3: 380707997
+    Data4: -1304427876
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &1385159191282801423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/Steam01_Night
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/Steam01_Night
+  Guid:
+    Data1: 571924096
+    Data2: 1336739770
+    Data3: -960817992
+    Data4: -648942939
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60134
+--- !u!114 &1569838464326981617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Ambient.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/Desktop/Ambient.bank
+  Name: Ambient
+  StudioPath: bank:/Ambient
+  lastModified: 639327709537419846
+  FileSizes: []
+  Exists: 1
+--- !u!114 &1721265073578878936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Forest Night Storm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Forest Night Storm
+  Guid:
+    Data1: 1568556467
+    Data2: 1220559142
+    Data3: 1613242797
+    Data4: -1461896176
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &1722559586659599665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/PaperFall
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/PaperFall
+  Guid:
+    Data1: -974902154
+    Data2: 1187427385
+    Data3: -325552471
+    Data4: 1116746288
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2055457225561359120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Inside Night Rain
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Inside Night Rain
+  Guid:
+    Data1: 209453117
+    Data2: 1190538639
+    Data3: -1674214476
+    Data4: -457949379
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &2503975203921225539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Medieval Russian Folk Tale
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/Medieval Russian Folk Tale
+  Guid:
+    Data1: -77581515
+    Data2: 1237689221
+    Data3: -2068151680
+    Data4: -1830240212
+  Banks:
+  - {fileID: -3129137353896676414}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 106762
+--- !u!114 &2642034110894033064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/From Fantasy Pack/Chest Close 1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/From Fantasy Pack/Chest Close 1
+  Guid:
+    Data1: -856641202
+    Data2: 1200970754
+    Data3: -1105056888
+    Data4: 102799773
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2741186954794259876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Notification01
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Notification01
+  Guid:
+    Data1: 802821893
+    Data2: 1261155512
+    Data3: -702418276
+    Data4: -371878446
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2937024427519748754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/SFX.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/Desktop/SFX.bank
+  Name: SFX
+  StudioPath: bank:/SFX
+  lastModified: 639327709540173153
+  FileSizes: []
+  Exists: 1
+--- !u!114 &3007067633591732563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/ShitCrowd
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/ShitCrowd
+  Guid:
+    Data1: -1737966598
+    Data2: 1264949834
+    Data3: -1618918259
+    Data4: 1947807834
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 153744
+--- !u!114 &4035049162446362542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/From Fantasy Pack/Clip_The_Grass_01
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/From Fantasy Pack/Clip_The_Grass_01
+  Guid:
+    Data1: 794664153
+    Data2: 1156092691
+    Data3: -48366921
+    Data4: -30036318
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 31776
+--- !u!114 &4413891889203545629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Inventory_Drag
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Inventory_Drag
+  Guid:
+    Data1: -1534899564
+    Data2: 1141833785
+    Data3: 2009571763
+    Data4: -1622431122
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5116934113766248738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Click02
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Click02
+  Guid:
+    Data1: -1928607349
+    Data2: 1223760619
+    Data3: -822260801
+    Data4: -1368902674
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5312229863886714358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/RoosterScream
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/RoosterScream
+  Guid:
+    Data1: 486965039
+    Data2: 1278766510
+    Data3: 1242694069
+    Data4: -1339371581
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6008599179218108506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Click04
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Click04
+  Guid:
+    Data1: -604824063
+    Data2: 1297004236
+    Data3: 895046845
+    Data4: 1895196314
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6174471720020905475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ui/Click00
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ui/Click00
+  Guid:
+    Data1: -493629956
+    Data2: 1297313854
+    Data3: 1833584535
+    Data4: -558968446
+  Banks:
+  - {fileID: 312802125356600858}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6405470989428604002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Inside Day Rain
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Inside Day Rain
+  Guid:
+    Data1: 1193525927
+    Data2: 1307241644
+    Data3: 2139159465
+    Data4: 1362552092
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &6752690499414054192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/ChurchBell
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/ChurchBell
+  Guid:
+    Data1: -1508939968
+    Data2: 1141106963
+    Data3: -37395267
+    Data4: -1605147554
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &7029619298401078010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/In the Cape Breton Highlands
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/In the Cape Breton Highlands
+  Guid:
+    Data1: 530661109
+    Data2: 1168420589
+    Data3: -1551132527
+    Data4: 1172787294
+  Banks:
+  - {fileID: -3129137353896676414}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 130377
+--- !u!114 &7735460756550679667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Nothing Else Matters
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/Nothing Else Matters
+  Guid:
+    Data1: -698987478
+    Data2: 1087256194
+    Data3: 1720992911
+    Data4: -142494973
+  Banks:
+  - {fileID: -3129137353896676414}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 161358
+--- !u!114 &7804993137814256403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/OldMarketPolish
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/OldMarketPolish
+  Guid:
+    Data1: 1120014811
+    Data2: 1143805882
+    Data3: -1086544731
+    Data4: -1888065164
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 650232
+--- !u!114 &8123841747528828163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/From Fantasy Pack/Light Torch 2
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/From Fantasy Pack/Light Torch 2
+  Guid:
+    Data1: -1847827652
+    Data2: 1136642992
+    Data3: 6564500
+    Data4: 310288555
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &8257399673069813172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Forest Day
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Forest Day
+  Guid:
+    Data1: -1952893528
+    Data2: 1123379050
+    Data3: 1815570562
+    Data4: -1989559291
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &8428556175541397929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/From Fantasy Pack/Beach
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/From Fantasy Pack/Beach
+  Guid:
+    Data1: 1992579047
+    Data2: 1255963332
+    Data3: -169704001
+    Data4: -1055868113
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &8511036547199447496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639327709537487296
+  FileSizes: []
+  Exists: 1
+--- !u!114 &8568627169909866916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambient/River02_Night_Crickets
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambient/River02_Night_Crickets
+  Guid:
+    Data1: 1441355112
+    Data2: 1225104635
+    Data3: -1367943275
+    Data4: -985219542
+  Banks:
+  - {fileID: 1569838464326981617}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 180000
+--- !u!114 &8611927096550018842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/PaperCrumple
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/PaperCrumple
+  Guid:
+    Data1: 691962606
+    Data2: 1162717929
+    Data3: -854425212
+    Data4: 2055085891
+  Banks:
+  - {fileID: 2937024427519748754}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
