@@ -98,6 +98,8 @@ public sealed class RoadMapView : MonoBehaviour
         document.Root.pickingMode = PickingMode.Ignore;
         overlay = document.Root.Q("map-overlay");
         overlay.pickingMode = PickingMode.Ignore;
+        overlay.RegisterCallback<GeometryChangedEvent>(_ => UpdateAnchors());
+        overlay.schedule.Execute(UpdateAnchors).Every(16);
 
         arrowArt = new StyleBackground(Resources.Load<Texture2D>("Hanseatic/Map/125-26"));
         arrowGlow = new StyleBackground(Resources.Load<Texture2D>("Hanseatic/Map/ArrowGlow"));
@@ -206,9 +208,28 @@ public sealed class RoadMapView : MonoBehaviour
         var target = new Vector3(Mathf.Clamp(position.x, -3.6f, 3.6f), Mathf.Clamp(position.y, -2.65f, 2.65f), -10);
         mapCamera.transform.position = Vector3.Lerp(mapCamera.transform.position, target, 1 - Mathf.Exp(-8 * Time.unscaledDeltaTime));
 
+        UpdateAnchors();
+
+        revealTimer += Time.deltaTime;
+        if (revealTimer <= .1f) return;
+        revealTimer = 0;
+        UploadFog();
+    }
+
+    private void LateUpdate()
+    {
+        if (journey != null && token != null) Follow(journey.Position);
+    }
+
+    private void UpdateAnchors()
+    {
+        if (overlay?.panel == null || token == null || mapCamera == null ||
+            !float.IsFinite(overlay.layout.width) || !float.IsFinite(overlay.layout.height) ||
+            overlay.layout.width <= 0 || overlay.layout.height <= 0) return;
+
         if (visibleArrowCount > 0)
         {
-            Vector2 center = PanelPoint(position);
+            Vector2 center = PanelPoint(token.position);
             for (int i = 0; i < visibleArrowCount; i++)
                 arrows[i].Place(center, !journey.IsPaused);
         }
@@ -220,16 +241,12 @@ public sealed class RoadMapView : MonoBehaviour
             item.Value.style.top = p.y + 24;
         }
 
-        revealTimer += Time.deltaTime;
-        if (revealTimer <= .1f) return;
-        revealTimer = 0;
-        UploadFog();
     }
 
     private Vector2 PanelPoint(Vector2 p)
     {
-        Vector3 screen = mapCamera.WorldToViewportPoint(p);
-        return new Vector2(screen.x * overlay.resolvedStyle.width, (1 - screen.y) * overlay.resolvedStyle.height);
+        Vector2 panelPoint = RuntimePanelUtils.CameraTransformWorldToPanel(overlay.panel, p, mapCamera);
+        return overlay.WorldToLocal(panelPoint);
     }
 
     public void Reveal(Vector2 position)

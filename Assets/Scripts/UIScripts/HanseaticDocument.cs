@@ -29,7 +29,7 @@ internal sealed class HanseaticDocument : System.IDisposable
         Root.styleSheets.Add(Resources.Load<StyleSheet>(RootPath + "Toolkit/Common"));
         Root.styleSheets.Add(Resources.Load<StyleSheet>(RootPath + "Toolkit/" + template + "Layout"));
         Root.style.unityFontDefinition = FontDefinition.FromFont(Resources.Load<Font>(RootPath + "RobotoSlab-Regular"));
-        viewHost.Bind(document, Root);
+        viewHost.Bind(document, Root, template == "GlobalMap");
     }
 
     public static void Art(VisualElement target, string path)

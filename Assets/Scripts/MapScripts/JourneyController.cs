@@ -61,7 +61,6 @@ public sealed class JourneyController : MonoBehaviour
     private void Update()
     {
         if (view == null) return;
-        view.Follow(position);
         if (IsPaused || IsUiBlocked || State != JourneyControllerState.Moving || (events != null && events.IsEventOpen)) return;
         float budget = speed * Time.deltaTime;
         while (budget > 0 && State == JourneyControllerState.Moving)
